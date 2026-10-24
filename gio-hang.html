@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi" class="theme-sage">
 <head>
 <meta charset="UTF-8">
@@ -46,7 +46,7 @@
   </div>
 </header>
 
-<section class="cart-page">
+<div class="page-head">
   <div class="container">
     <div class="breadcrumb">
       <a href="index.html">Trang chủ</a>
@@ -56,6 +56,10 @@
       <span class="current">Giỏ hàng</span>
     </div>
     <h1 class="page-title">Giỏ hàng</h1>
+  </div>
+</div>
+<section class="cart-page">
+  <div class="container">
     <div id="cart-root"></div>
   </div>
 </section>
@@ -76,9 +80,10 @@
   </div>
 </footer>
 
-<button class="theme-fab" aria-label="Đổi giao diện">🎨</button>
+<button class="theme-fab" aria-label="Đổi giao diện"></button>
 <div class="theme-panel"></div>
 
+<script src="data.js"></script>
 <script src="products.js"></script>
 <script src="main.js"></script>
 <script>
@@ -100,9 +105,11 @@ function render(){
     var svg=p?getProductSVG(p,col):getCategorySVG(catOf(it.id));
     var bg=it.gradient||((p&&p.gradient)||'linear-gradient(135deg,#f0f0f0,#e0e0e0)');
     return '<div class="cart-item" data-key="'+it.key+'">'
-      +'<a href="chi-tiet.html?id='+it.id+'" class="ci-img" style="background:'+bg+';position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8%;">'+svg+'</div></a>'
+      +'<a href="'+(typeof productDetailHref==='function'?productDetailHref(it.id):'chi-tiet.html#'+it.id)+'" data-pid="'+it.id+'" class="ci-img is-fallback" style="background:'+bg+'">'
+      +'<div class="ci-svg">'+svg+'</div>'
+      +'</a>'
       +'<div class="ci-info">'
-      +'<a href="chi-tiet.html?id='+it.id+'" class="ci-name">'+it.name+'</a>'
+      +'<a href="'+(typeof productDetailHref==='function'?productDetailHref(it.id):'chi-tiet.html#'+it.id)+'" data-pid="'+it.id+'" class="ci-name">'+it.name+'</a>'
       +'<div class="ci-meta">'+(it.color?'Màu: '+it.color:'')+(it.size?' · Kích cỡ: '+it.size:'')+'</div>'
       +'<div class="ci-bottom">'
       +'<div class="qty-stepper"><button class="qty-btn" data-act="dec" data-i="'+i+'">−</button><span class="qty-val">'+it.qty+'</span><button class="qty-btn" data-act="inc" data-i="'+i+'">+</button></div>'
@@ -143,7 +150,11 @@ function render(){
   document.getElementById('vBtn').addEventListener('click',function(){
     var v=document.getElementById('vInput').value.trim().toUpperCase();
     if(!v){ showToast('Vui lòng nhập mã giảm giá'); return; }
-    showToast('Mã "'+v+'" đã áp dụng (giả lập) ✓');
+    var coupons=(TIMELESS_DATA&&TIMELESS_DATA.coupons)||[];
+    var found=coupons.find(function(c){return c.code===v;});
+    if(!found){ showToast('Mã không hợp lệ'); return; }
+    if(found.min && subtotal<found.min){ showToast('Đơn chưa đủ điều kiện tối thiểu '+fmt(found.min)); return; }
+    showToast('Đã áp dụng mã "'+v+'" — '+found.label+' ✓');
   });
 }
 

@@ -7,7 +7,7 @@
 <script>try{var t=localStorage.getItem('timeless_theme')||'theme-sage';document.documentElement.className=document.documentElement.className.replace(/theme-\w+/g,'')+' '+t;}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="has-sticky-buy">
 
 <header class="site-header">
   <div class="header-inner">
@@ -46,15 +46,29 @@
   </div>
 </header>
 
-<div class="container" id="detail-root">
-  <div class="breadcrumb" id="detail-bc">
-    <a href="index.html">Trang chủ</a>
-    <span class="sep">›</span>
-    <a href="danh-muc.html">Danh mục</a>
-    <span class="sep">›</span>
-    <span class="current" id="detail-bc-name">Chi tiết sản phẩm</span>
+<div class="page-head">
+  <div class="container">
+    <div class="breadcrumb" id="detail-bc">
+      <a href="index.html">Trang chủ</a>
+      <span class="sep">›</span>
+      <a href="danh-muc.html">Danh mục</a>
+      <span class="sep">›</span>
+      <span class="current" id="detail-bc-name">Chi tiết sản phẩm</span>
+    </div>
   </div>
 </div>
+<div class="container">
+  <div id="detail-root"></div>
+</div>
+
+<!-- Trust strip (COS / Everlane style) -->
+<section class="trust-strip">
+  <div class="container trust-grid">
+    <div class="trust-item"><span class="trust-ico">✉</span><div><strong>Đổi trả 7 ngày</strong><p>Miễn phí đổi nếu còn tem</p></div></div>
+    <div class="trust-item"><span class="trust-ico">◎</span><div><strong>Miễn phí ship</strong><p>Đơn từ 500.000đ</p></div></div>
+    <div class="trust-item"><span class="trust-ico">◆</span><div><strong>Chất liệu chọn lọc</strong><p>An toàn cho da</p></div></div>
+  </div>
+</section>
 
 <section class="mix-match">
   <div class="container">
@@ -69,7 +83,7 @@
       <button class="style-btn" data-s="ca-tinh">Cá tính</button>
     </div>
     <div class="mm-label">Phối cùng</div>
-    <div class="product-grid" id="mm-grid" style="grid-template-columns:repeat(3,1fr)"></div>
+    <div class="product-grid product-grid-3" id="mm-grid"></div>
   </div>
 </section>
 
@@ -79,6 +93,12 @@
     <div class="h-scroll" id="related-row"></div>
   </div>
 </section>
+
+<!-- Sticky mobile buy bar -->
+<div class="sticky-buy" id="sticky-buy" hidden>
+  <div class="sb-price" id="sb-price"></div>
+  <button type="button" class="pd-add" id="sb-add">Thêm vào giỏ</button>
+</div>
 
 <footer class="site-footer">
   <div class="footer-inner">
@@ -96,9 +116,10 @@
   </div>
 </footer>
 
-<button class="theme-fab" aria-label="Đổi giao diện">🎨</button>
+<button class="theme-fab" aria-label="Đổi giao diện"></button>
 <div class="theme-panel"></div>
 
+<script src="data.js"></script>
 <script src="products.js"></script>
 <script src="main.js"></script>
 <script>
@@ -108,7 +129,7 @@ function saveCart(c){ try{localStorage.setItem('timeless_cart',JSON.stringify(c)
 function getWish(){ try{return JSON.parse(localStorage.getItem('timeless_wish')||'[]');}catch(e){return [];} }
 function saveWish(w){ try{localStorage.setItem('timeless_wish',JSON.stringify(w));}catch(e){} }
 
-var cur=null, selColor=0, selSize='', qty=1;
+var cur=null, selColor=0, selSize='', qty=1, fp=0;
 
 function compatibleGender(p){
   if(!cur) return true;
@@ -124,7 +145,6 @@ function pickMix(style){
     'ca-tinh':function(a,b){ return (b.colors.length-a.colors.length) || (b.id-a.id); }
   };
   pool.sort(sorters[style]||sorters['toi-gian']);
-  // distinct categories among the 3
   var out=[], seen={};
   for(var i=0;i<pool.length && out.length<3;i++){
     if(seen[pool[i].category]) continue;
@@ -134,144 +154,167 @@ function pickMix(style){
 }
 
 function renderMix(style){
-  var arr=pickMix(style);
-  document.getElementById('mm-grid').innerHTML=arr.map(renderCard).join('');
+  document.getElementById('mm-grid').innerHTML=pickMix(style).map(renderCard).join('');
+}
+
+function addToCart(){
+  if(cur.soldOut){ showToast('Sản phẩm đã cháy hàng'); return; }
+  if(cur.comingSoon){ showToast('Sản phẩm sắp về — hãy quay lại sau'); return; }
+  if(cur.sizes && cur.sizes.length && !selSize){ showToast('Vui lòng chọn kích cỡ'); return; }
+  var cart=getCart();
+  var key=cur.id+'|'+selSize+'|'+selColor;
+  var ex=cart.find(function(c){return c.key===key;});
+  if(ex){ ex.qty+=qty; } else {
+    cart.push({
+      key:key,id:cur.id,name:cur.name,price:fp,size:selSize,
+      color:cur.colors[selColor],colorHex:cur.colorHex[selColor],
+      qty:qty,      image:'',gradient:cur.gradient
+    });
+  }
+  saveCart(cart); updateCartBadge(); showToast('Đã thêm vào giỏ hàng ✓');
+}
+
+function setMainIcon(col){
+  var mainImg=document.getElementById('mainImg');
+  if(!mainImg||!cur) return;
+  var layer=mainImg.querySelector('[data-svglayer]');
+  var svg=typeof getProductSVG==='function'?getProductSVG(cur,col||(cur.colorHex&&cur.colorHex[0])||'#BFCFBB'):'';
+  if(layer) layer.innerHTML=svg;
+  else mainImg.insertAdjacentHTML('afterbegin','<div data-svglayer="1" class="pd-svg-fallback">'+svg+'</div>');
+  mainImg.classList.add('is-fallback');
+  var photo=document.getElementById('mainPhoto');
+  if(photo) photo.remove();
 }
 
 document.addEventListener('DOMContentLoaded',function(){
-  var id=parseInt(new URLSearchParams(location.search).get('id'),10);
+  var id=typeof resolveProductId==='function'?resolveProductId():parseInt(new URLSearchParams(location.search).get('id'),10);
   cur=products.find(function(p){return p.id===id;}) || products[0];
+  if(cur && typeof rememberProductId==='function') rememberProductId(cur.id);
+  // Chuẩn hoá URL về hash để lần sau không bị mất id
+  if(cur && location.hash.replace(/^#/,'')!==String(cur.id)){
+    try{ history.replaceState(null,'','chi-tiet.html#'+cur.id); }catch(e){}
+  }
   selColor=0; selSize=(cur.sizes&&cur.sizes[0])||''; qty=1;
-  var col0=(cur.colorHex&&cur.colorHex[0])||'#BFCFBB';
-  var svg=getProductSVG(cur,col0);
-  var imgs=cur.images&&cur.images.length?cur.images:[];
-  var mainSrc=imgs[0]||'';
-  var fp=cur.discount>0?Math.round(cur.price*(1-cur.discount/100)):cur.price;
+  fp=cur.discount>0?Math.round(cur.price*(1-cur.discount/100)):cur.price;
+
+  var catLabel={ao:'Áo',quan:'Quần',vay:'Váy',giay:'Giày',tui:'Túi',mu:'Mũ',vot:'Vớ',phukien:'Phụ kiện'}[cur.category]||'Danh mục';
+  document.getElementById('detail-bc').innerHTML=
+    '<a href="index.html">Trang chủ</a><span class="sep">›</span>'
+    +'<a href="danh-muc.html">Danh mục</a><span class="sep">›</span>'
+    +'<a href="danh-muc.html?cat='+cur.category+'">'+catLabel+'</a><span class="sep">›</span>'
+    +'<span class="current">'+cur.name+'</span>';
+
   var gl=cur.gender==='nam'?'Nam':cur.gender==='nu'?'Nữ':'Unisex';
   var al=cur.ageGroup==='teen'?'Teen':cur.ageGroup==='classic'?'Classic':'';
+  var col0=(cur.colorHex&&cur.colorHex[0])||'#BFCFBB';
+  var svg=typeof getProductSVG==='function'?getProductSVG(cur,col0):'';
+  var colorList=(cur.colorHex&&cur.colorHex.length)?cur.colorHex.slice(0,5):[col0];
 
-  // thumbs
   var thumbsHtml='';
-  if(imgs.length){
-    imgs.slice(0,4).forEach(function(u,i){
-      thumbsHtml+='<div class="pd-thumb'+(i===0?' active':'')+'" data-src="'+u+'"><div style="position:absolute;inset:0">'+svg+'</div><img src="'+u+'" alt="" onerror="this.style.display=\'none\'"></div>';
-    });
-  } else {
-    for(var t=0;t<3;t++){
-      thumbsHtml+='<div class="pd-thumb'+(t===0?' active':'')+'" data-bg="'+cur.gradient+'"><div style="position:absolute;inset:0">'+svg+'</div></div>';
-    }
-  }
+  colorList.forEach(function(c,i){
+    var tsvg=typeof getProductSVG==='function'?getProductSVG(cur,c):svg;
+    thumbsHtml+='<button type="button" class="pd-thumb is-fallback'+(i===0?' active':'')+'" data-color="'+c+'" data-i="'+i+'" style="background:'+(cur.gradient||'var(--bg2)')+'"><div class="pd-thumb-svg">'+tsvg+'</div></button>';
+  });
 
-  var priceHtml=cur.discount>0?'<span class="c-sale">'+fmt(fp)+'</span> <span class="c-orig">'+fmt(cur.price)+'</span> <span class="badge badge-sale" style="position:static">-'+cur.discount+'%</span>':fmt(cur.price);
+  var priceHtml=cur.discount>0
+    ?'<span class="c-sale">'+fmt(fp)+'</span> <span class="c-orig">'+fmt(cur.price)+'</span> <span class="pd-save">Tiết kiệm '+cur.discount+'%</span>'
+    :fmt(cur.price);
 
-  var badges='';
-  if(cur.isNew&&!cur.soldOut&&!cur.comingSoon) badges+='<span class="badge badge-new" style="position:static">Mới</span> ';
-  if(cur.soldOut) badges+='<span class="badge badge-sold" style="position:static">Cháy hàng</span> ';
-  if(cur.comingSoon) badges+='<span class="badge badge-soon" style="position:static">Sắp về</span> ';
-  if(cur.discount>0) badges+='<span class="badge badge-sale" style="position:static">-'+cur.discount+'%</span>';
+  var metaChips=[];
+  if(cur.isNew&&!cur.soldOut&&!cur.comingSoon) metaChips.push('<span class="pd-chip pd-chip-new">Mới</span>');
+  if(cur.soldOut) metaChips.push('<span class="pd-chip pd-chip-sold">Cháy hàng</span>');
+  if(cur.comingSoon) metaChips.push('<span class="pd-chip pd-chip-soon">Sắp về</span>');
+  metaChips.push('<span class="pd-chip pd-chip-'+(cur.gender==='nam'?'nam':cur.gender==='nu'?'nu':'unisex')+'">'+gl+'</span>');
+  if(al) metaChips.push('<span class="pd-chip pd-chip-'+(cur.ageGroup==='teen'?'teen':'classic')+'">'+al+'</span>');
+  if(cur.discount>0) metaChips.push('<span class="pd-chip pd-chip-sale">-'+cur.discount+'%</span>');
 
   var colorsHtml=cur.colorHex.map(function(c,i){
-    return '<button class="color-dot'+(i===0?' active':'')+'" style="background:'+c+'" data-i="'+i+'" aria-label="'+(cur.colors[i]||'')+'"></button>';
+    return '<button type="button" class="color-dot'+(i===0?' active':'')+'" style="background:'+c+'" data-i="'+i+'" title="'+(cur.colors[i]||'')+'" aria-label="'+(cur.colors[i]||'')+'"></button>';
   }).join('');
 
   var sizesHtml=(cur.sizes||[]).map(function(s,i){
-    return '<button class="size-pill'+(i===0?' active':'')+'" data-s="'+s+'">'+s+'</button>';
+    return '<button type="button" class="size-pill'+(i===0?' active':'')+'" data-s="'+s+'">'+s+'</button>';
   }).join('');
 
   var wish=getWish(); var liked=wish.indexOf(cur.id)>=0;
+  var addLabel=cur.soldOut?'Đã cháy hàng':cur.comingSoon?'Sắp về — nhắc tôi':'Thêm vào giỏ hàng';
+  var addDisabled=cur.soldOut?' disabled':'';
 
   document.getElementById('detail-root').innerHTML=
     '<div class="pd-wrap">'
     +'<div class="pd-gallery">'
-    +'<div class="pd-main-img" id="mainImg" style="background:'+(cur.gradient||'linear-gradient(135deg,#f0f0f0,#e0e0e0)')+';position:relative;display:flex;align-items:center;justify-content:center;">'
-    +'<div data-svglayer="1" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10%;">'+svg+'</div>'
-    +(mainSrc?'<img id="mainPhoto" src="'+mainSrc+'" alt="'+cur.name+'" onerror="this.style.display=\'none\'" style="position:relative;z-index:1;max-width:80%;max-height:80%;object-fit:contain;">':'')+'</div>'
+    +'<div class="pd-main-img is-fallback" id="mainImg" style="background:'+(cur.gradient||'var(--bg2)')+'">'
+    +'<div data-svglayer="1" class="pd-svg-fallback">'+svg+'</div>'
+    +'</div>'
     +'<div class="pd-thumbs">'+thumbsHtml+'</div>'
     +'</div>'
     +'<div class="pd-info">'
-    +'<div class="pd-badges">'+badges+'</div>'
-    +'<div class="pd-tags"><span class="tg tg-'+cur.gender+'">'+gl+'</span>'+(al?'<span class="tg tg-'+(cur.ageGroup==='teen'?'teen':'classic')+'">'+al+'</span>':'')+'</div>'
+    +'<div class="pd-meta">'+metaChips.join('')+'</div>'
     +'<h1>'+cur.name+'</h1>'
     +'<div class="pd-price">'+priceHtml+'</div>'
     +'<p class="pd-desc">'+cur.description+'</p>'
-    +'<div class="pd-block"><label>Màu sắc</label><div class="color-dots" id="colorDots">'+colorsHtml+'</div><div class="color-name" id="colorName">'+(cur.colors[0]||'')+'</div></div>'
-    +'<div class="pd-block"><label>Kích cỡ</label><div class="size-pills" id="sizePills">'+sizesHtml+'</div></div>'
-    +'<div class="pd-block"><label>Số lượng</label><div class="qty-stepper"><button class="qty-btn" id="qtyMinus">−</button><span class="qty-val" id="qtyVal">1</span><button class="qty-btn" id="qtyPlus">+</button></div></div>'
-    +'<div class="pd-actions"><button class="pd-add" id="addBtn">Thêm vào giỏ hàng</button><button class="pd-wish'+(liked?' liked':'')+'" id="wishBtn">'+(liked?'♥ Đã thích':'♡ Yêu thích')+'</button></div>'
+    +'<div class="pd-block"><label>Màu sắc — <span id="colorName">'+(cur.colors[0]||'')+'</span></label><div class="color-dots" id="colorDots">'+colorsHtml+'</div></div>'
+    +'<div class="pd-block"><label>Kích cỡ</label><div class="size-pills" id="sizePills">'+sizesHtml+'</div><button type="button" class="size-guide-link" id="sizeGuideBtn">Hướng dẫn chọn size</button></div>'
+    +'<div class="pd-block"><label>Số lượng</label><div class="qty-stepper"><button type="button" class="qty-btn" id="qtyMinus">−</button><span class="qty-val" id="qtyVal">1</span><button type="button" class="qty-btn" id="qtyPlus">+</button></div></div>'
+    +'<div class="pd-actions"><button class="pd-add" id="addBtn"'+addDisabled+'>'+addLabel+'</button><button type="button" class="pd-wish'+(liked?' liked':'')+'" id="wishBtn">'+(liked?'♥ Đã thích':'♡ Yêu thích')+'</button></div>'
+    +'<div class="pd-promo">'
+    +'<div class="pd-promo-item">Mã <b>TIMELESS10</b> giảm 10% đơn từ 300K</div>'
+    +'<div class="pd-promo-item">Tặng quà khi đơn từ 500K — xem tại trang chủ</div>'
+    +'</div>'
     +'<div class="accordion" id="accordion">'
-    +'<div class="acc-item"><button class="acc-head">Vận chuyển</button><div class="acc-body">Miễn phí vận chuyển toàn quốc cho đơn từ 500.000đ. Đơn dưới 500.000đ phí 30.000đ. Nhận hàng trong 2–5 ngày làm việc.</div></div>'
-    +'<div class="acc-item"><button class="acc-head">Đổi trả</button><div class="acc-body">Đổi trả trong vòng 7 ngày kể từ ngày nhận hàng. Sản phẩm còn nguyên tem, chưa giặt và chưa qua sử dụng. Hoàn tiền 100% nếu lỗi từ nhà sản xuất.</div></div>'
-    +'<div class="acc-item"><button class="acc-head">Chất liệu</button><div class="acc-body">Sản phẩm may đo tỉ mỉ, chất liệu cao cấp, an toàn cho da. Hướng dẫn giặt: giặt tay hoặc giặt máy chế độ nhẹ, nước lạnh, không dùng chất tẩy mạnh.</div></div>'
+    +'<div class="acc-item open"><button type="button" class="acc-head">Vận chuyển</button><div class="acc-body"><div class="acc-panel">Miễn phí vận chuyển toàn quốc cho đơn từ 500.000đ. Đơn dưới 500.000đ phí 30.000đ. Nhận hàng trong 2–5 ngày làm việc.</div></div></div>'
+    +'<div class="acc-item"><button type="button" class="acc-head">Đổi trả</button><div class="acc-body"><div class="acc-panel">Đổi trả trong vòng 7 ngày kể từ ngày nhận hàng. Sản phẩm còn nguyên tem, chưa giặt và chưa qua sử dụng. Hoàn tiền 100% nếu lỗi từ nhà sản xuất.</div></div></div>'
+    +'<div class="acc-item"><button type="button" class="acc-head">Chất liệu &amp; bảo quản</button><div class="acc-body"><div class="acc-panel">Sản phẩm may đo tỉ mỉ, chất liệu cao cấp, an toàn cho da. Hướng dẫn giặt: giặt tay hoặc giặt máy chế độ nhẹ, nước lạnh, không dùng chất tẩy mạnh.</div></div></div>'
     +'</div>'
     +'</div>'
     +'</div>';
 
-  // thumbnails
+  // Size guide modal
+  document.getElementById('sizeGuideBtn').addEventListener('click',function(){
+    showToast('Gợi ý: chọn size quen thuộc. Áo/quần: S–XL. Giày: theo cm chân.');
+  });
+
   document.querySelectorAll('.pd-thumb').forEach(function(th){
     th.addEventListener('click',function(){
       document.querySelectorAll('.pd-thumb').forEach(function(x){x.classList.remove('active');});
       th.classList.add('active');
-      var photo=document.getElementById('mainPhoto');
-      var src=th.getAttribute('data-src');
-      var mainImg=document.getElementById('mainImg');
-      if(src){
-        if(!photo){ photo=document.createElement('img'); photo.id='mainPhoto'; photo.onerror=function(){this.style.display='none';}; mainImg.appendChild(photo); }
-        photo.src=src; photo.style.display=''; photo.setAttribute('alt',cur.name);
-      } else {
-        if(photo){ photo.style.display='none'; }
-        var bg=th.getAttribute('data-bg'); if(bg) mainImg.style.background=bg;
+      var i=+th.getAttribute('data-i');
+      var col=th.getAttribute('data-color')||col0;
+      if(!isNaN(i)){
+        selColor=i;
+        document.querySelectorAll('.color-dot').forEach(function(x){x.classList.toggle('active', +x.getAttribute('data-i')===i);});
+        var cn=document.getElementById('colorName');
+        if(cn) cn.textContent=cur.colors[i]||'';
       }
+      setMainIcon(col);
     });
   });
 
-  // colors
   document.getElementById('colorDots').querySelectorAll('.color-dot').forEach(function(d){
     d.addEventListener('click',function(){
       document.querySelectorAll('.color-dot').forEach(function(x){x.classList.remove('active');});
-      d.classList.add('active'); selColor=+d.getAttribute('data-i');
+      d.classList.add('active');
+      selColor=+d.getAttribute('data-i');
       document.getElementById('colorName').textContent=cur.colors[selColor]||'';
-      // Update main image SVG with new color
-      var newCol=cur.colorHex[selColor]||cur.colorHex[0];
-      var mainImg=document.getElementById('mainImg');
-      // Remove old SVG wrapper divs
-      var oldSvgDivs=mainImg.querySelectorAll('div[data-svglayer]');
-      oldSvgDivs.forEach(function(el){el.parentNode.removeChild(el);});
-      var svgDiv=document.createElement('div');
-      svgDiv.setAttribute('data-svglayer','1');
-      svgDiv.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10%';
-      svgDiv.innerHTML=getProductSVG(cur,newCol);
-      mainImg.insertBefore(svgDiv,mainImg.firstChild);
-      // Update gradient background
-      var col=newCol.replace('#','');
-      if(col.length===3) col=col[0]+col[0]+col[1]+col[1]+col[2]+col[2];
-      var r=parseInt(col.slice(0,2),16),g=parseInt(col.slice(2,4),16),b=parseInt(col.slice(4,6),16);
-      var lr=Math.round(r+(255-r)*0.25),lg=Math.round(g+(255-g)*0.25),lb=Math.round(b+(255-b)*0.25);
-      var lt='rgb('+lr+','+lg+','+lb+')';
-      mainImg.style.background='linear-gradient(135deg,'+lt+','+newCol+')';
+      var col=(cur.colorHex&&cur.colorHex[selColor])||col0;
+      setMainIcon(col);
+      document.querySelectorAll('.pd-thumb').forEach(function(th){
+        th.classList.toggle('active', +th.getAttribute('data-i')===selColor);
+      });
     });
   });
-  // sizes
+
   document.getElementById('sizePills').querySelectorAll('.size-pill').forEach(function(p){
     p.addEventListener('click',function(){
       document.querySelectorAll('.size-pill').forEach(function(x){x.classList.remove('active');});
       p.classList.add('active'); selSize=p.getAttribute('data-s');
     });
   });
-  // qty
+
   document.getElementById('qtyMinus').addEventListener('click',function(){ if(qty>1){ qty--; document.getElementById('qtyVal').textContent=qty; } });
   document.getElementById('qtyPlus').addEventListener('click',function(){ qty++; document.getElementById('qtyVal').textContent=qty; });
-  // add to cart
-  document.getElementById('addBtn').addEventListener('click',function(){
-    if(cur.sizes && cur.sizes.length && !selSize){ showToast('Vui lòng chọn kích cỡ'); return; }
-    var cart=getCart();
-    var key=cur.id+'|'+selSize+'|'+selColor;
-    var ex=cart.find(function(c){return c.key===key;});
-    if(ex){ ex.qty+=qty; } else {
-      cart.push({key:key,id:cur.id,name:cur.name,price:fp,size:selSize,color:cur.colors[selColor],colorHex:cur.colorHex[selColor],qty:qty,image:cur.image,gradient:cur.gradient});
-    }
-    saveCart(cart); updateCartBadge(); showToast('Đã thêm vào giỏ hàng ✓');
-  });
-  // wishlist
+  document.getElementById('addBtn').addEventListener('click',addToCart);
+
   var wb=document.getElementById('wishBtn');
   wb.addEventListener('click',function(){
     var w=getWish(); var i=w.indexOf(cur.id);
@@ -279,12 +322,19 @@ document.addEventListener('DOMContentLoaded',function(){
     else { w.push(cur.id); wb.classList.add('liked'); wb.textContent='♥ Đã thích'; showToast('Đã thêm vào yêu thích ♡'); }
     saveWish(w);
   });
-  // accordion
+
   document.querySelectorAll('.acc-head').forEach(function(h){
-    h.addEventListener('click',function(){ h.parentElement.classList.toggle('open'); });
+    h.addEventListener('click',function(){
+      var item=h.parentElement;
+      var willOpen=!item.classList.contains('open');
+      // Chỉ mở 1 mục — đóng mục khác trước để đỡ giật chồng animation
+      document.querySelectorAll('.acc-item.open').forEach(function(x){
+        if(x!==item) x.classList.remove('open');
+      });
+      item.classList.toggle('open', willOpen);
+    });
   });
 
-  // mix & match
   var styleBtns=document.querySelectorAll('.style-btn');
   styleBtns[0].classList.add('active');
   renderMix('toi-gian');
@@ -295,12 +345,34 @@ document.addEventListener('DOMContentLoaded',function(){
     });
   });
 
-  // related
-  var related=products.filter(function(p){return p.category===cur.category && p.id!==cur.id;}).slice(0,4);
-  if(related.length<4){ var extra=products.filter(function(p){return p.category!==cur.category && p.id!==cur.id;}).slice(0,4-related.length); related=related.concat(extra); }
+  var related=products.filter(function(p){return p.category===cur.category && p.id!==cur.id;}).slice(0,8);
   document.getElementById('related-row').innerHTML=related.map(renderCard).join('');
 
+  // Sticky buy (mobile)
+  var sb=document.getElementById('sticky-buy');
+  document.getElementById('sb-price').innerHTML=cur.discount>0?'<span class="c-sale">'+fmt(fp)+'</span>':fmt(fp);
+  document.getElementById('sb-add').textContent=addLabel;
+  document.getElementById('sb-add').disabled=!!cur.soldOut;
+  document.getElementById('sb-add').addEventListener('click',addToCart);
+  function syncSticky(){
+    if(window.innerWidth>860){ sb.hidden=true; return; }
+    var addBtn=document.getElementById('addBtn');
+    if(!addBtn) return;
+    var rect=addBtn.getBoundingClientRect();
+    sb.hidden=rect.bottom>0 && rect.top<window.innerHeight;
+  }
+  window.addEventListener('scroll',syncSticky,{passive:true});
+  window.addEventListener('resize',syncSticky);
+  syncSticky();
+
   document.title=cur.name+' — TIMELESS';
+
+  // Đổi sản phẩm trên cùng trang (hash) → reload để render đúng data
+  window.addEventListener('hashchange',function(){
+    var next=typeof resolveProductId==='function'?resolveProductId():NaN;
+    if(cur && next===cur.id) return;
+    location.reload();
+  });
 });
 </script>
 </body>

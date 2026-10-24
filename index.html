@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi" class="theme-sage">
 <head>
 <meta charset="UTF-8">
@@ -9,7 +9,6 @@
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
 <header class="site-header">
   <div class="header-inner">
     <a href="index.html" class="logo">TIMELESS</a>
@@ -47,33 +46,45 @@
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <span class="hero-shape s1"></span>
-  <span class="hero-shape s2"></span>
-  <span class="hero-shape s3"></span>
-  <div class="hero-content">
-    <div class="hero-eyebrow">NEW COLLECTION 2026</div>
-    <h1 class="hero-title">TIME<span style="color:var(--accent)">LESS</span></h1>
-    <p class="hero-sub">Phong cách vượt thời gian — dành cho tất cả mọi người</p>
-    <div class="hero-cta">
-      <a href="danh-muc.html" class="btn btn-light">Khám phá ngay</a>
-      <a href="#noibat" class="btn btn-outline">Sản phẩm nổi bật</a>
+<!-- HERO + MARQUEE — cùng 1 khung nhìn (trừ header) -->
+<div class="hero-stage">
+  <section class="hero hero-photo">
+    <div class="hero-media" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=80" alt="" class="hero-bg-img" onerror="imgError(this)">
+      <div class="hero-veil"></div>
     </div>
-  </div>
-  <div class="scroll-indicator">CUỘN XUỐNG</div>
-</section>
-
-<!-- ============ MARQUEE ============ -->
-<div class="marquee">
-  <div class="marquee-inner">
-    <span>NEW COLLECTION · TIMELESS · MIỄN PHÍ SHIP ĐƠN 500K · NAM · NỮ · UNISEX · ĐỔI TRẢ 7 NGÀY ·</span>
-    <span>NEW COLLECTION · TIMELESS · MIỄN PHÍ SHIP ĐƠN 500K · NAM · NỮ · UNISEX · ĐỔI TRẢ 7 NGÀY ·</span>
+    <div class="hero-content">
+      <div class="hero-eyebrow">NEW COLLECTION 2026</div>
+      <h1 class="hero-title">TIME<span style="color:var(--accent)">LESS</span></h1>
+      <p class="hero-sub">Phong cách vượt thời gian — dành cho tất cả mọi người</p>
+      <div class="hero-cta">
+        <a href="danh-muc.html" class="btn btn-light">Khám phá ngay</a>
+        <a href="#collections" class="btn btn-outline">Bộ sưu tập</a>
+      </div>
+    </div>
+  </section>
+  <div class="marquee">
+    <div class="marquee-inner">
+      <span>NEW COLLECTION · TIMELESS · MIỄN PHÍ SHIP ĐƠN 500K · NAM · NỮ · UNISEX · ĐỔI TRẢ 7 NGÀY ·</span>
+      <span>NEW COLLECTION · TIMELESS · MIỄN PHÍ SHIP ĐƠN 500K · NAM · NỮ · UNISEX · ĐỔI TRẢ 7 NGÀY ·</span>
+    </div>
   </div>
 </div>
 
-<!-- ============ SẢN PHẨM NỔI BẬT ============ -->
-<section class="sec" id="noibat">
+<!-- COLLECTIONS (Zara / COS style) -->
+<section class="sec" id="collections">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Collections</div>
+      <h2 class="sec-title">Bộ sưu tập</h2>
+      <p class="sec-sub">Tuyển chọn theo phong cách — Teen, Classic &amp; Summer Linen</p>
+    </div>
+    <div class="collection-grid" id="collection-grid"></div>
+  </div>
+</section>
+
+<!-- NỔI BẬT -->
+<section class="sec-alt" id="noibat">
   <div class="container">
     <div class="sec-head">
       <div class="sec-eyebrow">Tuyển chọn</div>
@@ -85,42 +96,18 @@
   </div>
 </section>
 
-<!-- ============ EDITORIAL BANNERS ============ -->
-<section class="sec-alt">
-  <div class="container">
-    <div class="editorial-grid">
-      <a href="danh-muc.html?age=teen" class="editorial ed-teen" style="background:var(--edt)">
-        <div>
-          <div class="ed-tag">BST TEEN 2026</div>
-          <div class="ed-title">Năng động, trẻ trung</div>
-          <p class="ed-text">Phong cách cá tính dành cho thế hệ mới — tự do mix & match mọi chất liệu.</p>
-          <span class="btn btn-light ed-cta">Xem teen</span>
-        </div>
-      </a>
-      <a href="danh-muc.html?age=classic" class="editorial ed-classic" style="background:var(--edc)">
-        <div>
-          <div class="ed-tag">BST CLASSIC</div>
-          <div class="ed-title">Thanh lịch vượt thời gian</div>
-          <p class="ed-text">Những đường nét tinh tế, chất liệu cao cấp — dành cho người yêu sự bền vững.</p>
-          <span class="btn btn-light ed-cta">Xem classic</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DANH MỤC NHANH ============ -->
+<!-- DANH MỤC -->
 <section class="sec">
   <div class="container">
     <div class="sec-head">
       <div class="sec-eyebrow">Khám phá</div>
-      <h2 class="sec-title">Danh mục nhanh</h2>
+      <h2 class="sec-title">Danh mục</h2>
     </div>
     <div class="cat-grid" id="cat-grid"></div>
   </div>
 </section>
 
-<!-- ============ THEO MÙA ============ -->
+<!-- THEO MÙA -->
 <section class="sec-alt">
   <div class="container">
     <div class="sec-head">
@@ -131,7 +118,7 @@
   </div>
 </section>
 
-<!-- ============ ĐANG GIẢM GIÁ ============ -->
+<!-- SALE -->
 <section class="sec">
   <div class="container">
     <div class="sec-head">
@@ -143,126 +130,56 @@
   </div>
 </section>
 
-<!-- ============ ƯU ĐÃI & QUÀ TẶNG ============ -->
-<section class="sec-alt">
+<!-- COUPON & GIFT -->
+<section class="sec-alt" id="uu-dai">
   <div class="container">
     <div class="sec-head">
       <div class="sec-eyebrow">Dành riêng cho bạn</div>
       <h2 class="sec-title">Ưu đãi &amp; quà tặng</h2>
     </div>
-    <div class="voucher-grid">
-      <div class="voucher-card">
-        <div class="vc-label">Giảm 10%</div>
-        <div class="vc-value">TIMELESS10</div>
-        <div class="voucher-code-row">
-          <span class="voucher-code" id="code1">TIMELESS10</span>
-          <button class="copy-btn" onclick="copyCode('code1')">Sao chép</button>
-        </div>
-        <p class="voucher-cond">Áp dụng cho đơn hàng từ 300.000đ</p>
-        <p class="voucher-exp">Hạn sử dụng: 31/12/2026</p>
-      </div>
-      <div class="voucher-card">
-        <div class="vc-label">Giảm 20%</div>
-        <div class="vc-value">TIMELESS20</div>
-        <div class="voucher-code-row">
-          <span class="voucher-code" id="code2">TIMELESS20</span>
-          <button class="copy-btn" onclick="copyCode('code2')">Sao chép</button>
-        </div>
-        <p class="voucher-cond">Áp dụng cho đơn hàng từ 600.000đ</p>
-        <p class="voucher-exp">Hạn sử dụng: 31/12/2026</p>
-      </div>
-      <div class="voucher-card">
-        <div class="vc-label">Miễn phí vận chuyển</div>
-        <div class="vc-value">FREESHIP</div>
-        <div class="voucher-code-row">
-          <span class="voucher-code" id="code3">FREESHIP</span>
-          <button class="copy-btn" onclick="copyCode('code3')">Sao chép</button>
-        </div>
-        <p class="voucher-cond">Áp dụng cho đơn hàng từ 500.000đ</p>
-        <p class="voucher-exp">Không giới hạn thời gian</p>
-      </div>
-    </div>
+    <div class="voucher-grid" id="voucher-grid"></div>
     <div class="gift-row-title">Quà tặng kèm đơn</div>
-    <div class="gift-grid">
-      <div class="gift-card">
-        <div class="gift-img" style="background:linear-gradient(135deg,#BFCFBB,#8fa896)">
-          <!-- VỚ TIMELESS -->
-          <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" width="80%" height="80%">
-            <path d="M35 52 L35 120 Q35 150 75 152 L155 152 Q182 148 182 125 L182 108 Q174 85 155 82 L60 78 L60 52Z" fill="#fff" fill-opacity=".85" stroke="#5a7a5a" stroke-width="2"/>
-            <rect x="35" y="44" width="25" height="35" rx="5" fill="#fff" fill-opacity=".7" stroke="#5a7a5a" stroke-width="2"/>
-            <text x="100" y="125" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="13" font-weight="700" fill="#3a5a3a" letter-spacing="3">TIMELESS</text>
-            <path d="M35 90 L60 90" stroke="#5a7a5a" stroke-width="1.5" opacity=".5"/>
-          </svg>
-        </div>
-        <div class="gift-body">
-          <div class="gift-name">1 đôi vớ TIMELESS</div>
-          <div class="gift-cond">Tặng kèm đơn từ 500.000đ</div>
-        </div>
-      </div>
-      <div class="gift-card">
-        <div class="gift-img" style="background:linear-gradient(135deg,#F7C5D0,#D4829A)">
-          <!-- CỘT TÓC SCRUNCHIE -->
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="80%" height="80%">
-            <circle cx="100" cy="100" r="55" fill="none" stroke="#fff" stroke-width="16" stroke-opacity=".9"/>
-            <circle cx="100" cy="100" r="55" fill="none" stroke="#8B1A4A" stroke-width="4" stroke-dasharray="14 8" stroke-opacity=".5"/>
-            <ellipse cx="100" cy="45" rx="18" ry="10" fill="#fff" fill-opacity=".9" stroke="#8B1A4A" stroke-width="1.5"/>
-            <ellipse cx="155" cy="100" rx="10" ry="18" fill="#fff" fill-opacity=".9" stroke="#8B1A4A" stroke-width="1.5"/>
-            <ellipse cx="100" cy="155" rx="18" ry="10" fill="#fff" fill-opacity=".9" stroke="#8B1A4A" stroke-width="1.5"/>
-            <ellipse cx="45" cy="100" rx="10" ry="18" fill="#fff" fill-opacity=".9" stroke="#8B1A4A" stroke-width="1.5"/>
-            <circle cx="100" cy="100" r="12" fill="#fff" fill-opacity=".8" stroke="#8B1A4A" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <div class="gift-body">
-          <div class="gift-name">Cột tóc scrunchie</div>
-          <div class="gift-cond">Tặng kèm đơn từ 800.000đ</div>
-        </div>
-      </div>
-      <div class="gift-card">
-        <div class="gift-img" style="background:linear-gradient(135deg,#E8DCC8,#C4A882)">
-          <!-- TÚI VẢI MINI TIMELESS -->
-          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="80%" height="80%">
-            <path d="M55 40 Q55 22 100 22 Q145 22 145 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-opacity=".9"/>
-            <rect x="42" y="55" width="116" height="132" rx="8" fill="#fff" fill-opacity=".85" stroke="#8B6840" stroke-width="2"/>
-            <line x1="100" y1="55" x2="100" y2="187" stroke="#8B6840" stroke-width="1" opacity=".3"/>
-            <rect x="78" y="108" width="44" height="28" rx="4" fill="#fff" fill-opacity=".6" stroke="#8B6840" stroke-width="1.2"/>
-            <text x="100" y="90" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="700" fill="#5a3a10" letter-spacing="2">TIMELESS</text>
-          </svg>
-        </div>
-        <div class="gift-body">
-          <div class="gift-name">Túi vải mini TIMELESS</div>
-          <div class="gift-cond">Tặng kèm đơn từ 1.2 triệu</div>
-        </div>
-      </div>
-    </div>
+    <div class="gift-grid" id="gift-grid"></div>
   </div>
 </section>
 
-<!-- ============ CHÁY HÀNG & SẮP VỀ ============ -->
+<!-- CHÁY HÀNG / SẮP VỀ -->
 <section class="sec">
   <div class="container">
     <div class="sec-head">
       <div class="sec-eyebrow">Cập nhật</div>
       <h2 class="sec-title">Cháy hàng &amp; Sắp về</h2>
     </div>
-    <div class="duo-grid">
-      <div>
-        <h3 class="related-head" style="margin-bottom:16px">🔥 Cháy hàng</h3>
+    <div class="status-rows">
+      <div class="status-row">
+        <h3 class="related-head">Cháy hàng</h3>
         <div class="h-scroll" id="soldout-row"></div>
       </div>
-      <div>
-        <h3 class="related-head" style="margin-bottom:16px">🚚 Sắp về</h3>
+      <div class="status-row">
+        <h3 class="related-head">Sắp về</h3>
         <div class="h-scroll" id="coming-row"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ QUOTE ============ -->
+<!-- LOOKBOOK STRIP -->
+<section class="lookbook">
+  <div class="lookbook-media">
+    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=80" alt="" onerror="imgError(this)">
+  </div>
+  <div class="lookbook-copy">
+    <div class="sec-eyebrow">Lookbook</div>
+    <h2 class="sec-title">Dress for the life you want</h2>
+    <p>Mỗi sản phẩm TIMELESS được chọn lọc để bền đẹp theo năm tháng — không theo xu hướng ngắn hạn.</p>
+    <a href="danh-muc.html" class="btn btn-outline-dark">Xem toàn bộ</a>
+  </div>
+</section>
+
 <section class="quote-strip">
   <p class="quote-text">“Style is a way to say who you are without having to speak.”</p>
 </section>
 
-<!-- ============ FOOTER ============ -->
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
@@ -279,9 +196,10 @@
   </div>
 </footer>
 
-<button class="theme-fab" aria-label="Đổi giao diện">🎨</button>
+<button class="theme-fab" aria-label="Đổi giao diện"></button>
 <div class="theme-panel"></div>
 
+<script src="data.js"></script>
 <script src="products.js"></script>
 <script src="main.js"></script>
 <script>
@@ -293,57 +211,83 @@ function copyCode(id){
   showToast('Đã sao chép mã "'+txt+'" ✓');
 }
 
-var CATS=[
-  {cat:'ao',label:'Áo',sub:'20 sản phẩm',bg:'linear-gradient(135deg,var(--accent-lt),var(--accent-dk))'},
-  {cat:'quan',label:'Quần',sub:'15 sản phẩm',bg:'linear-gradient(135deg,var(--accent-dk),var(--text))'},
-  {cat:'vay',label:'Váy',sub:'10 sản phẩm',bg:'linear-gradient(135deg,var(--bg2),var(--accent-lt))'},
-  {cat:'giay',label:'Giày',sub:'15 sản phẩm',bg:'linear-gradient(135deg,var(--accent),var(--accent-dk))'},
-  {cat:'tui',label:'Túi',sub:'12 sản phẩm',bg:'linear-gradient(135deg,var(--text2),var(--text))'},
-  {cat:'mu',label:'Mũ',sub:'8 sản phẩm',bg:'linear-gradient(135deg,var(--accent-lt),var(--accent))'},
-  {cat:'vot',label:'Vớ',sub:'5 sản phẩm',bg:'linear-gradient(135deg,var(--bg2),var(--accent-dk))'},
-  {cat:'phukien',label:'Phụ kiện',sub:'10 sản phẩm',bg:'linear-gradient(135deg,var(--accent-dk),var(--accent-lt))'}
-];
-var SEASONS_OLD=[
-  {label:'Xuân',bg:'linear-gradient(135deg,var(--accent-dk),var(--accent))'},
-  {label:'Hè',bg:'linear-gradient(135deg,var(--accent),var(--accent-dk))'},
-  {label:'Thu',bg:'linear-gradient(135deg,var(--accent-dk),var(--text2))'},
-  {label:'Đông',bg:'linear-gradient(135deg,var(--text2),var(--text))'}
-];
-
 document.addEventListener('DOMContentLoaded',function(){
-  // Sản phẩm nổi bật
-  var noibat=products.filter(function(p){return p.tags.indexOf('noibat')>=0;}).slice(0,8);
-  document.getElementById('grid-noibat').innerHTML=noibat.map(renderCard).join('');
-  // Đang giảm giá
-  var sale=products.filter(function(p){return p.discount>0;});
-  document.getElementById('sale-row').innerHTML=sale.map(renderCard).join('');
-  // Cháy hàng
-  var sold=products.filter(function(p){return p.soldOut;});
-  document.getElementById('soldout-row').innerHTML=sold.map(renderCard).join('');
-  // Sắp về
-  var soon=products.filter(function(p){return p.comingSoon;});
-  document.getElementById('coming-row').innerHTML=soon.map(renderCard).join('');
-  // Theo mùa
-  document.getElementById('season-grid').innerHTML=[
-    {label:'🌸 Xuân',season:'xuan-ha',bg:'linear-gradient(135deg,#a8d8a8,#56ab56)'},
-    {label:'☀️ Hè',season:'xuan-ha',bg:'linear-gradient(135deg,#FFD93D,#C4622D)'},
-    {label:'🍂 Thu',season:'thu-dong',bg:'linear-gradient(135deg,#D4622D,#5C2010)'},
-    {label:'❄️ Đông',season:'thu-dong',bg:'linear-gradient(135deg,#a8c4e0,#1a2c4a)'}
-  ].map(function(s){
-    return '<a class="season-tile" href="danh-muc.html?season='+s.season+'" style="background:'+s.bg+'"><span class="ss-name">'+s.label+'</span></a>';
+  var D = window.TIMELESS_DATA || {};
+  var list = window.products || D.products || [];
+
+  document.getElementById('grid-noibat').innerHTML =
+    list.filter(function(p){return p.tags && p.tags.indexOf('noibat')>=0;}).slice(0,8).map(renderCard).join('');
+
+  document.getElementById('sale-row').innerHTML =
+    list.filter(function(p){return p.discount>0;}).map(renderCard).join('');
+
+  document.getElementById('soldout-row').innerHTML =
+    list.filter(function(p){return p.soldOut;}).map(renderCard).join('') ||
+    '<p class="empty-inline">Hiện chưa có sản phẩm cháy hàng.</p>';
+
+  document.getElementById('coming-row').innerHTML =
+    list.filter(function(p){return p.comingSoon;}).map(renderCard).join('') ||
+    '<p class="empty-inline">Chưa có hàng sắp về.</p>';
+
+  // Collections
+  var cols = D.collections || [];
+  document.getElementById('collection-grid').innerHTML = cols.map(function(c){
+    return '<a class="collection-card" href="'+c.href+'">'
+      +'<div class="collection-img"><img src="'+c.image+'" alt="'+c.title+'" loading="lazy" onerror="imgError(this)"></div>'
+      +'<div class="collection-body">'
+      +'<div class="ed-tag">'+c.tag+'</div>'
+      +'<div class="ed-title">'+c.title+'</div>'
+      +'<p class="ed-text">'+c.text+'</p>'
+      +'<span class="collection-cta">Khám phá →</span>'
+      +'</div></a>';
   }).join('');
-  // Danh mục nhanh
-  document.getElementById('cat-grid').innerHTML=[
-    {cat:'ao',label:'Áo',bg:'linear-gradient(135deg,#2d4228,#BFCFBB)'},
-    {cat:'quan',label:'Quần',bg:'linear-gradient(135deg,#1a2840,#2C3E6B)'},
-    {cat:'vay',label:'Váy',bg:'linear-gradient(135deg,#4a1028,#D4829A)'},
-    {cat:'giay',label:'Giày',bg:'linear-gradient(135deg,#2a1505,#8B5E3C)'},
-    {cat:'tui',label:'Túi',bg:'linear-gradient(135deg,#2a1a00,#C4622D)'},
-    {cat:'mu',label:'Mũ',bg:'linear-gradient(135deg,#1a1a1a,#4A4E52)'},
-    {cat:'vot',label:'Vớ',bg:'linear-gradient(135deg,#0a2a28,#2ABFBF)'},
-    {cat:'phukien',label:'Phụ kiện',bg:'linear-gradient(135deg,#1e0a30,#C8A8D4)'}
-  ].map(function(c){
-    return '<a class="cat-tile" href="danh-muc.html?cat='+c.cat+'" style="background:'+c.bg+'"><span class="ct-name">'+c.label+'</span></a>';
+
+  // Categories with photos
+  var cats = D.categories || [];
+  document.getElementById('cat-grid').innerHTML = cats.map(function(c){
+    return '<a class="cat-tile cat-tile-photo" href="danh-muc.html?cat='+c.id+'">'
+      +'<img src="'+c.image+'" alt="'+c.label+'" loading="lazy" onerror="imgError(this)">'
+      +'<span class="ct-name">'+c.label+'</span>'
+      +'<span class="ct-sub">'+c.sub+'</span>'
+      +'</a>';
+  }).join('');
+
+  // Seasons
+  var seas = D.seasons || [];
+  document.getElementById('season-grid').innerHTML = seas.map(function(s){
+    return '<a class="season-tile season-tile-photo" href="danh-muc.html?season='+s.season+'">'
+      +'<img src="'+s.image+'" alt="'+s.label+'" loading="lazy" onerror="imgError(this)">'
+      +'<span class="ss-name">'+s.label+'</span>'
+      +'</a>';
+  }).join('');
+
+  // Coupons
+  var coupons = D.coupons || [];
+  document.getElementById('voucher-grid').innerHTML = coupons.map(function(v,i){
+    var cid='code'+(i+1);
+    return '<div class="voucher-card">'
+      +'<div class="vc-label">'+v.label+'</div>'
+      +'<div class="vc-value">'+v.code+'</div>'
+      +'<div class="voucher-code-row">'
+      +'<span class="voucher-code" id="'+cid+'">'+v.code+'</span>'
+      +'<button class="copy-btn" type="button" onclick="copyCode(\''+cid+'\')">Sao chép</button>'
+      +'</div>'
+      +'<p class="voucher-cond">'+v.cond+'</p>'
+      +'<p class="voucher-exp">'+v.exp+'</p>'
+      +'</div>';
+  }).join('');
+
+  // Gifts
+  var gifts = D.gifts || [];
+  document.getElementById('gift-grid').innerHTML = gifts.map(function(g){
+    return '<div class="gift-card">'
+      +'<div class="gift-img" style="background:'+(g.bg||'var(--bg2)')+'">'
+      +'<img src="'+g.image+'" alt="'+g.name+'" loading="lazy" onerror="imgError(this)">'
+      +'</div>'
+      +'<div class="gift-body">'
+      +'<div class="gift-name">'+g.name+'</div>'
+      +'<div class="gift-cond">'+g.cond+'</div>'
+      +'</div></div>';
   }).join('');
 });
 </script>

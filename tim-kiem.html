@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi" class="theme-sage">
 <head>
 <meta charset="UTF-8">
@@ -46,24 +46,61 @@
   </div>
 </header>
 
-<section class="search-hero">
+<div class="page-head">
   <div class="container">
     <div class="breadcrumb">
       <a href="index.html">Trang chủ</a>
       <span class="sep">›</span>
       <span class="current">Tìm kiếm</span>
     </div>
+  </div>
+</div>
+<section class="search-hero">
+  <div class="container">
     <h1>TÌM KIẾM</h1>
+    <p class="search-lead">Tìm theo tên, danh mục, màu sắc hoặc từ khóa</p>
     <div class="search-wrap">
-      <input type="text" id="search-input" class="search-input" placeholder="Nhập tên sản phẩm, loại, từ khóa..." autocomplete="off">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="search-input" class="search-input" placeholder="Ví dụ: áo linen, sneaker, váy midi…" autocomplete="off" autofocus>
+      <button type="button" class="search-clear" id="search-clear" aria-label="Xóa" hidden>×</button>
     </div>
     <div class="recent-chips" id="recent"></div>
+    <div class="suggest-row" id="suggest-row"></div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:30px">
+<section class="sec search-sec" style="padding-top:10px">
   <div class="container">
+    <div class="search-toolbar" id="search-toolbar" hidden>
+      <div class="search-filters" id="search-filters">
+        <button type="button" class="pill active" data-filter="all">Tất cả</button>
+        <button type="button" class="pill" data-filter="ao">Áo</button>
+        <button type="button" class="pill" data-filter="quan">Quần</button>
+        <button type="button" class="pill" data-filter="vay">Váy</button>
+        <button type="button" class="pill" data-filter="giay">Giày</button>
+        <button type="button" class="pill" data-filter="tui">Túi</button>
+        <button type="button" class="pill" data-filter="sale">Đang sale</button>
+      </div>
+      <select class="fsel" id="search-sort">
+        <option value="relevance">Liên quan nhất</option>
+        <option value="price-asc">Giá tăng dần</option>
+        <option value="price-desc">Giá giảm dần</option>
+        <option value="new">Mới nhất</option>
+      </select>
+    </div>
     <div id="results-area"></div>
+    <div id="discover-area" class="discover-area">
+      <div class="sec-head" style="margin-bottom:28px">
+        <div class="sec-eyebrow">Gợi ý</div>
+        <h2 class="sec-title" style="font-size:22px">Đang được quan tâm</h2>
+      </div>
+      <div class="product-grid" id="trending-grid"></div>
+      <div class="sec-head" style="margin:48px 0 28px">
+        <div class="sec-eyebrow">Danh mục</div>
+        <h2 class="sec-title" style="font-size:22px">Mua theo loại</h2>
+      </div>
+      <div class="cat-grid cat-grid-sm" id="search-cats"></div>
+    </div>
   </div>
 </section>
 
@@ -83,9 +120,10 @@
   </div>
 </footer>
 
-<button class="theme-fab" aria-label="Đổi giao diện">🎨</button>
+<button class="theme-fab" aria-label="Đổi giao diện"></button>
 <div class="theme-panel"></div>
 
+<script src="data.js"></script>
 <script src="products.js"></script>
 <script src="main.js"></script>
 <script>
@@ -99,7 +137,7 @@ function addRecent(term){
 function renderRecent(){
   var list=getRecent(); var el=document.getElementById('recent');
   if(!list.length){ el.innerHTML=''; return; }
-  el.innerHTML='<span class="recent-label">Tìm gần đây:</span>'+list.map(function(t){return '<button class="chip" data-q="'+t.replace(/"/g,'&quot;')+'">'+t+'</button>';}).join('');
+  el.innerHTML='<span class="recent-label">Tìm gần đây:</span>'+list.map(function(t){return '<button class="chip" type="button" data-q="'+t.replace(/"/g,'&quot;')+'">'+t+'</button>';}).join('');
   el.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){var q=c.getAttribute('data-q');document.getElementById('search-input').value=q;doSearch(q);});});
 }
 function norm(s){
@@ -113,7 +151,6 @@ function norm(s){
     .replace(/đ/g,'d')
     .replace(/\s+/g,' ').trim();
 }
-// Normalized display names for each category (include both accented and plain forms)
 var CAT_DISPLAY={
   'ao':norm('ao áo'),
   'quan':norm('quan quần'),
@@ -124,40 +161,115 @@ var CAT_DISPLAY={
   'vot':norm('vot vớ tat tất'),
   'phukien':norm('phukien phu kien phụ kiện')
 };
+
+var lastQuery='';
+var catFilter='all';
+var sortMode='relevance';
+
+function matchProduct(p, ql){
+  if(norm(p.name).indexOf(ql)>=0) return true;
+  var catStr=(CAT_DISPLAY[p.category]||norm(p.category));
+  if(catStr.indexOf(ql)>=0) return true;
+  if(p.category.indexOf(ql)>=0) return true;
+  if(p.tags&&p.tags.some(function(t){return norm(t).indexOf(ql)>=0;})) return true;
+  if(p.colors&&p.colors.some(function(c){return norm(c).indexOf(ql)>=0;})) return true;
+  if(p.description&&norm(p.description).indexOf(ql)>=0) return true;
+  if(p.gender&&norm(p.gender).indexOf(ql)>=0) return true;
+  return false;
+}
+
+function applyFilterSort(res){
+  if(catFilter==='sale') res=res.filter(function(p){return p.discount>0;});
+  else if(catFilter!=='all') res=res.filter(function(p){return p.category===catFilter;});
+  var copy=res.slice();
+  if(sortMode==='price-asc') copy.sort(function(a,b){return getDiscountedPrice(a)-getDiscountedPrice(b);});
+  else if(sortMode==='price-desc') copy.sort(function(a,b){return getDiscountedPrice(b)-getDiscountedPrice(a);});
+  else if(sortMode==='new') copy.sort(function(a,b){return (b.isNew?1:0)-(a.isNew?1:0) || b.id-a.id;});
+  return copy;
+}
+
 function doSearch(q){
   q=(q||'').trim();
+  lastQuery=q;
   var area=document.getElementById('results-area');
-  if(!q){area.innerHTML='';renderRecent();return;}
-  var ql=norm(q);
-  var res=products.filter(function(p){
-    if(norm(p.name).indexOf(ql)>=0) return true;
-    var catStr=(CAT_DISPLAY[p.category]||norm(p.category));
-    if(catStr.indexOf(ql)>=0) return true;
-    if(p.category.indexOf(ql)>=0) return true;
-    if(p.tags&&p.tags.some(function(t){return norm(t).indexOf(ql)>=0;})) return true;
-    if(p.colors&&p.colors.some(function(c){return norm(c).indexOf(ql)>=0;})) return true;
-    if(p.description&&norm(p.description).indexOf(ql)>=0) return true;
-    return false;
-  });
-  if(!res.length){
-    area.innerHTML='<div class="empty-state"><div class="em-icon">😊</div><div class="em-text">Không tìm thấy sản phẩm phù hợp</div><div class="em-text" style="font-size:14px;margin-top:6px">Thử từ khóa khác nhé</div></div>';
+  var discover=document.getElementById('discover-area');
+  var toolbar=document.getElementById('search-toolbar');
+  var clearBtn=document.getElementById('search-clear');
+  clearBtn.hidden=!q;
+
+  if(!q){
+    area.innerHTML='';
+    toolbar.hidden=true;
+    discover.hidden=false;
+    renderRecent();
     return;
   }
-  area.innerHTML='<div class="count-bar">Tìm thấy '+res.length+' sản phẩm cho "<b>'+q+'</b>"</div><div class="product-grid">'+res.map(renderCard).join('')+'</div>';
+  discover.hidden=true;
+  toolbar.hidden=false;
+  var ql=norm(q);
+  var res=products.filter(function(p){return matchProduct(p,ql);});
+  res=applyFilterSort(res);
+  if(!res.length){
+    area.innerHTML='<div class="empty-state"><div class="em-icon">◎</div><div class="em-text">Không tìm thấy sản phẩm phù hợp</div><div class="em-text" style="font-size:14px;margin-top:6px">Thử từ khóa khác hoặc xem gợi ý bên dưới</div><div class="recent-chips" style="margin-top:20px" id="empty-suggest"></div></div>';
+    var sug=(TIMELESS_DATA.searchSuggestions||[]).slice(0,5);
+    var es=document.getElementById('empty-suggest');
+    if(es) es.innerHTML=sug.map(function(t){return '<button class="chip" type="button" data-q="'+t+'">'+t+'</button>';}).join('');
+    if(es) es.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){var v=c.getAttribute('data-q');document.getElementById('search-input').value=v;doSearch(v);});});
+    return;
+  }
+  area.innerHTML='<div class="count-bar"><span>Tìm thấy <b>'+res.length+'</b> sản phẩm cho “'+q+'”</span></div><div class="product-grid">'+res.map(renderCard).join('')+'</div>';
 }
+
 var timer=null;
 document.addEventListener('DOMContentLoaded',function(){
   var input=document.getElementById('search-input');
   var initial=new URLSearchParams(location.search).get('q')||'';
   input.value=initial;
   renderRecent();
+
+  // Suggestions
+  var sug=(TIMELESS_DATA&&TIMELESS_DATA.searchSuggestions)||[];
+  document.getElementById('suggest-row').innerHTML=
+    '<span class="recent-label">Phổ biến:</span>'+
+    sug.map(function(t){return '<button class="chip chip-accent" type="button" data-q="'+t+'">'+t+'</button>';}).join('');
+  document.getElementById('suggest-row').querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){var q=c.getAttribute('data-q');input.value=q;doSearch(q);addRecent(q);renderRecent();});
+  });
+
+  // Trending + cats when idle
+  var trend=products.filter(function(p){return p.tags&&p.tags.indexOf('noibat')>=0;}).slice(0,8);
+  document.getElementById('trending-grid').innerHTML=trend.map(renderCard).join('');
+  var cats=(TIMELESS_DATA&&TIMELESS_DATA.categories)||[];
+  document.getElementById('search-cats').innerHTML=cats.slice(0,8).map(function(c){
+    return '<a class="cat-tile cat-tile-photo" href="danh-muc.html?cat='+c.id+'"><img src="'+c.image+'" alt="'+c.label+'" loading="lazy" onerror="imgError(this)"><span class="ct-name">'+c.label+'</span></a>';
+  }).join('');
+
   if(initial){ doSearch(initial); addRecent(initial); renderRecent(); }
+
   input.addEventListener('input',function(){
     clearTimeout(timer);
     var v=input.value;
-    timer=setTimeout(function(){ doSearch(v); },300);
+    timer=setTimeout(function(){ doSearch(v); },280);
   });
-  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ addRecent(input.value); renderRecent(); } });
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ addRecent(input.value); renderRecent(); doSearch(input.value); }
+  });
+  document.getElementById('search-clear').addEventListener('click',function(){
+    input.value=''; doSearch(''); input.focus();
+  });
+
+  document.getElementById('search-filters').querySelectorAll('.pill').forEach(function(p){
+    p.addEventListener('click',function(){
+      document.querySelectorAll('#search-filters .pill').forEach(function(x){x.classList.remove('active');});
+      p.classList.add('active');
+      catFilter=p.getAttribute('data-filter');
+      if(lastQuery) doSearch(lastQuery);
+    });
+  });
+  document.getElementById('search-sort').addEventListener('change',function(){
+    sortMode=this.value;
+    if(lastQuery) doSearch(lastQuery);
+  });
 });
 </script>
 </body>
