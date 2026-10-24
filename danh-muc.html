@@ -1,0 +1,275 @@
+﻿<!DOCTYPE html>
+<html lang="vi" class="theme-sage">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danh mục — TIMELESS</title>
+<script>try{var t=localStorage.getItem('timeless_theme')||'theme-sage';document.documentElement.className=document.documentElement.className.replace(/theme-\S+/g,'').trim()+' '+t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.container{max-width:1280px;margin:0 auto;padding:0 32px;}
+.filter-bar{background:var(--card);border-bottom:1px solid var(--border);padding:14px 0;position:sticky;top:60px;z-index:100;transition:background .4s,border-color .4s;}
+.fr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0;}
+.fl{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);min-width:55px;flex-shrink:0;}
+.tab{padding:5px 13px;background:none;border:none;border-bottom:2px solid transparent;font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:600;color:var(--text2);cursor:pointer;transition:color .2s,border-color .2s;}
+.tab:hover{color:var(--text);}
+.tab.on{color:var(--text);border-bottom-color:var(--accent-dk);}
+.pill{padding:5px 12px;background:none;border:1px solid var(--border);font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:600;color:var(--text2);cursor:pointer;transition:all .2s;}
+.pill.on,.pill:hover{background:var(--accent);border-color:var(--accent);color:var(--text);}
+.sel{padding:6px 10px;border:1px solid var(--border);background:var(--inp);color:var(--text);font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:600;outline:none;cursor:pointer;transition:all .4s;}
+.btn-clr{padding:5px 10px;background:none;border:none;font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--text2);text-decoration:underline;cursor:pointer;}
+.btn-clr:hover{color:var(--text);}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:8px;}
+.product-card{display:block;text-decoration:none;color:inherit;background:var(--card);position:relative;overflow:hidden;transition:background .4s;}
+.product-card:hover .card-overlay{transform:translateY(0);}
+.card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--bg2);display:flex;align-items:center;justify-content:center;}
+.card-img svg{width:62%;height:62%;transition:transform .5s;position:relative;z-index:1;}
+.product-card:hover .card-img svg{transform:scale(1.06);}
+.card-overlay{position:absolute;bottom:0;left:0;right:0;padding:28px 14px 14px;background:linear-gradient(to top,rgba(0,0,0,.65),transparent);transform:translateY(100%);transition:transform .32s;}
+.ov-name{font-size:.8rem;font-weight:600;color:#fff;margin-bottom:3px;}
+.ov-price{font-size:.75rem;color:rgba(255,255,255,.88);}
+.badge{position:absolute;top:10px;left:10px;font-size:.6rem;font-weight:700;padding:3px 8px;z-index:2;}
+.badge+.badge{top:32px;}
+.badge-new{background:var(--accent);color:var(--text);}
+.badge-sale{background:#c0392b;color:#fff;left:auto;right:10px;}
+.badge-sold{background:rgba(0,0,0,.72);color:#fff;}
+.badge-soon{background:#1a3a6b;color:#fff;}
+.card-body{padding:12px 8px 16px;background:var(--card);transition:background .4s;}
+.card-meta{display:flex;gap:5px;margin-bottom:5px;flex-wrap:wrap;}
+.tag-g{font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;}
+.tag-nam{background:#dce8f8;color:#1a3a6b;}
+.tag-nu{background:#fce8f0;color:#8B1A4A;}
+.tag-unisex{background:var(--accent-lt);color:var(--text);}
+.tag-teen{background:#fff3e0;color:#b05000;}
+.tag-classic{background:#f0f0f8;color:#444;}
+.c-name{font-size:.82rem;font-weight:600;color:var(--text);line-height:1.35;}
+.c-price{font-size:.78rem;color:var(--text2);margin-top:3px;}
+.c-sale{color:#c0392b;font-weight:700;margin-right:5px;}
+.c-orig{text-decoration:line-through;font-size:.7rem;opacity:.5;}
+.cnt{font-size:.7rem;color:var(--text2);padding:12px 0 0;letter-spacing:.04em;}
+.empty-msg{text-align:center;padding:60px 20px;color:var(--text2);font-size:.9rem;grid-column:1/-1;}
+.pagination{display:flex;justify-content:center;gap:4px;margin-top:40px;padding-bottom:60px;}
+.pbtn{width:38px;height:38px;background:var(--card);border:1px solid var(--border);color:var(--text2);font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.pbtn:hover,.pbtn.on{background:var(--accent);border-color:var(--accent);color:var(--text);}
+@media(max-width:1024px){.pgrid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:768px){.pgrid{grid-template-columns:repeat(2,1fr);}.container{padding:0 14px;}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">TIMELESS</a>
+    <nav class="main-nav">
+      <a href="danh-muc.html?gender=nam">Nam</a>
+      <a href="danh-muc.html?gender=nu">Nữ</a>
+      <a href="danh-muc.html?gender=unisex">Unisex</a>
+      <a href="danh-muc.html?age=teen">Teen</a>
+      <a href="danh-muc.html?age=classic">Classic</a>
+      <a href="danh-muc.html">Tất cả</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tim-kiem.html" class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></a>
+      <a href="gio-hang.html" class="icon-btn cart-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge">0</span></a>
+      <button class="hamburger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+  <div class="nav-drawer">
+    <a href="index.html">Trang chủ</a><a href="danh-muc.html">Danh mục</a>
+    <a href="danh-muc.html?gender=nam">Nam</a><a href="danh-muc.html?gender=nu">Nữ</a>
+    <a href="danh-muc.html?gender=unisex">Unisex</a><a href="danh-muc.html?age=teen">Teen</a>
+    <a href="danh-muc.html?age=classic">Classic</a><a href="tim-kiem.html">Tìm kiếm</a>
+    <a href="gio-hang.html">Giỏ hàng</a>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <div class="container">
+    <div class="breadcrumb" id="bc">
+      <a href="index.html">Trang chủ</a>
+      <span class="sep">›</span>
+      <span class="current" id="bc-current">Danh mục</span>
+    </div>
+    <div class="fr">
+      <span class="fl">Loại</span>
+      <button class="tab" data-f="cat" data-v="">Tất cả</button>
+      <button class="tab" data-f="cat" data-v="ao">Áo</button>
+      <button class="tab" data-f="cat" data-v="quan">Quần</button>
+      <button class="tab" data-f="cat" data-v="vay">Váy</button>
+      <button class="tab" data-f="cat" data-v="giay">Giày</button>
+      <button class="tab" data-f="cat" data-v="tui">Túi</button>
+      <button class="tab" data-f="cat" data-v="mu">Mũ</button>
+      <button class="tab" data-f="cat" data-v="vot">Vớ</button>
+      <button class="tab" data-f="cat" data-v="phukien">Phụ kiện</button>
+    </div>
+    <div class="fr">
+      <span class="fl">Giới tính</span>
+      <button class="tab" data-f="gender" data-v="">Tất cả</button>
+      <button class="tab" data-f="gender" data-v="nam">Nam</button>
+      <button class="tab" data-f="gender" data-v="nu">Nữ</button>
+      <button class="tab" data-f="gender" data-v="unisex">Unisex</button>
+      <span class="fl" style="margin-left:14px">Phong cách</span>
+      <button class="tab" data-f="age" data-v="">Tất cả</button>
+      <button class="tab" data-f="age" data-v="teen">Teen</button>
+      <button class="tab" data-f="age" data-v="classic">Classic</button>
+    </div>
+    <div class="fr">
+      <span class="fl">Mùa</span>
+      <button class="tab" data-f="season" data-v="">Tất cả</button>
+      <button class="tab" data-f="season" data-v="xuan-ha">Xuân-Hè</button>
+      <button class="tab" data-f="season" data-v="thu-dong">Thu-Đông</button>
+      <span class="fl" style="margin-left:14px">Đặc biệt</span>
+      <button class="pill" data-f="tag" data-v="noibat">⭐ Nổi bật</button>
+      <button class="pill" data-f="tag" data-v="chayhang">🔥 Cháy hàng</button>
+      <button class="pill" data-f="tag" data-v="sapve">🚚 Sắp về</button>
+      <button class="pill" data-f="tag" data-v="khuyenmai">🏷 Giảm giá</button>
+      <button class="pill" data-f="tag" data-v="moi">🆕 Mới</button>
+    </div>
+    <div class="fr">
+      <span class="fl">Thêm</span>
+      <select class="sel" id="fsize"><option value="">Kích cỡ</option></select>
+      <select class="sel" id="fprice">
+        <option value="">Mức giá</option>
+        <option value="0-300000">Dưới 300K</option>
+        <option value="300000-600000">300K – 600K</option>
+        <option value="600000-1000000">600K – 1 triệu</option>
+        <option value="1000000-9999999">Trên 1 triệu</option>
+      </select>
+      <select class="sel" id="fsort">
+        <option value="new">Mới nhất</option>
+        <option value="asc">Giá tăng dần</option>
+        <option value="desc">Giá giảm dần</option>
+      </select>
+      <button class="btn-clr" id="btn-clr">✕ Xóa bộ lọc</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <div class="cnt" id="cnt"></div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="pagination" id="pager"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="footer-logo">TIMELESS</div><p class="footer-tag">Thời trang vượt thời gian</p></div>
+    <nav class="footer-nav"><a href="index.html">Trang chủ</a><a href="danh-muc.html">Danh mục</a><a href="tim-kiem.html">Tìm kiếm</a><a href="gio-hang.html">Giỏ hàng</a></nav>
+    <p class="footer-copy">© 2026 TIMELESS. Mọi quyền được bảo lưu.</p>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script src="main.js"></script>
+<script>
+var PER=50;
+var P=new URLSearchParams(location.search);
+var F={cat:P.get('cat')||P.get('category')||'',gender:P.get('gender')||'',age:P.get('age')||'',season:P.get('season')||'',tag:P.get('tag')||'',size:'',price:'',sort:'new',page:1};
+
+// Mark active from URL
+document.querySelectorAll('.tab,.pill').forEach(function(b){
+  if(F[b.getAttribute('data-f')]===b.getAttribute('data-v')) b.classList.add('on');
+});
+
+// Tab clicks
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    document.querySelectorAll('.tab[data-f="'+f+'"]').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on'); F[f]=b.getAttribute('data-v'); F.page=1; render();
+  });
+});
+document.querySelectorAll('.pill').forEach(function(b){
+  b.addEventListener('click',function(){
+    var v=b.getAttribute('data-v'),same=F.tag===v;
+    document.querySelectorAll('.pill').forEach(function(x){x.classList.remove('on');});
+    F.tag=same?'':v; if(!same) b.classList.add('on'); F.page=1; render();
+  });
+});
+
+// Size options
+var sels={};
+products.forEach(function(p){(p.sizes||[]).forEach(function(s){sels[s]=1;});});
+var sizeEl=document.getElementById('fsize');
+Object.keys(sels).sort().forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;sizeEl.appendChild(o);});
+sizeEl.addEventListener('change',function(){F.size=this.value;F.page=1;render();});
+document.getElementById('fprice').addEventListener('change',function(){F.price=this.value;F.page=1;render();});
+document.getElementById('fsort').addEventListener('change',function(){F.sort=this.value;render();});
+document.getElementById('btn-clr').addEventListener('click',function(){
+  F={cat:'',gender:'',age:'',season:'',tag:'',size:'',price:'',sort:'new',page:1};
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')==='');});
+  document.querySelectorAll('.pill').forEach(function(b){b.classList.remove('on');});
+  sizeEl.value=''; document.getElementById('fprice').value=''; document.getElementById('fsort').value='new';
+  render();
+});
+
+function fp(p){return p.discount>0?Math.round(p.price*(1-p.discount/100)):p.price;}
+function fmt(n){return n.toLocaleString('vi-VN')+'đ';}
+
+function mkCard(p){
+  var f=fp(p);
+  var col=(p.colorHex&&p.colorHex[0])||'#BFCFBB';
+  var bg=p.gradient||('linear-gradient(135deg,'+lighten(col,25)+','+col+')');
+  var svg=getProductSVG(p,col);
+  var gl=p.gender==='nam'?'Nam':p.gender==='nu'?'Nữ':'Unisex';
+  var gc='tag-'+(p.gender==='nam'?'nam':p.gender==='nu'?'nu':'unisex');
+  var al=p.ageGroup==='teen'?'Teen':p.ageGroup==='classic'?'Classic':'';
+  var pr=p.discount>0?'<span class="c-sale">'+fmt(f)+'</span><span class="c-orig">'+fmt(p.price)+'</span>':fmt(f);
+  return '<a class="product-card" href="chi-tiet.html?id='+p.id+'">'
+    +'<div class="card-img" style="background:'+bg+';position:relative;aspect-ratio:3/4;overflow:hidden;display:flex;align-items:center;justify-content:center;">'
+    +'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10%;">'+svg+'</div>'
+    +'<div class="card-overlay"><div class="ov-name">'+p.name+'</div><div class="ov-price">'+fmt(f)+'</div></div>'
+    +(p.soldOut?'<span class="badge badge-sold">Cháy hàng</span>':'')
+    +(p.comingSoon&&!p.soldOut?'<span class="badge badge-soon">Sắp về</span>':'')
+    +(!p.soldOut&&!p.comingSoon&&p.isNew?'<span class="badge badge-new">Mới</span>':'')
+    +(p.discount>0&&!p.soldOut?'<span class="badge badge-sale">-'+p.discount+'%</span>':'')
+    +'</div><div class="card-body"><div class="card-meta"><span class="tag-g '+gc+'">'+gl+'</span>'
+    +(al?'<span class="tag-g tag-'+(p.ageGroup==='teen'?'teen':'classic')+'">'+al+'</span>':'')
+    +'</div><div class="c-name">'+p.name+'</div><div class="c-price">'+pr+'</div></div></a>';
+}
+
+function render(){
+  var arr=products.filter(function(p){
+    if(F.cat    && p.category!==F.cat) return false;
+    if(F.gender && p.gender!==F.gender && p.gender!=='unisex') return false;
+    if(F.age    && p.ageGroup!==F.age  && p.ageGroup!=='all') return false;
+    if(F.season && p.season!==F.season && p.season!=='all') return false;
+    if(F.tag==='chayhang'  && !p.soldOut) return false;
+    if(F.tag==='sapve'     && !p.comingSoon) return false;
+    if(F.tag==='moi'       && !p.isNew) return false;
+    if(F.tag==='khuyenmai' && p.discount<=0) return false;
+    if(F.tag==='noibat'    && !(p.tags&&p.tags.indexOf('noibat')>=0)) return false;
+    if(F.size  && !(p.sizes&&p.sizes.indexOf(F.size)>=0)) return false;
+    if(F.price){var r=F.price.split('-').map(Number),pr=fp(p);if(pr<r[0]||pr>r[1])return false;}
+    return true;
+  });
+  if(F.sort==='asc') arr.sort(function(a,b){return fp(a)-fp(b);});
+  else if(F.sort==='desc') arr.sort(function(a,b){return fp(b)-fp(a);});
+  else arr.sort(function(a,b){return (b.isNew?1:0)-(a.isNew?1:0)||(b.id-a.id);});
+
+  var total=arr.length, pages=Math.max(1,Math.ceil(total/PER));
+  if(F.page>pages) F.page=pages;
+  var sl=arr.slice((F.page-1)*PER,F.page*PER);
+  document.getElementById('cnt').textContent='Hiển thị '+sl.length+' / '+total+' sản phẩm';
+  document.getElementById('pgrid').innerHTML=sl.length?sl.map(mkCard).join(''):'<div class="empty-msg">Không có sản phẩm phù hợp. Thử xóa bộ lọc nhé.</div>';
+
+  var pager=document.getElementById('pager'); pager.innerHTML='';
+  if(pages<=1) return;
+  var btn=function(t,pg,on,dis){var b=document.createElement('button');b.className='pbtn'+(on?' on':'');b.textContent=t;b.disabled=!!dis;if(!dis)b.addEventListener('click',function(){F.page=pg;render();window.scrollTo({top:0,behavior:'smooth'});});pager.appendChild(b);};
+  btn('‹',F.page-1,false,F.page<=1);
+  for(var i=1;i<=pages;i++) btn(String(i),i,i===F.page,false);
+  btn('›',F.page+1,false,F.page>=pages);
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  // Update breadcrumb based on active filter
+  var bcLabels={ao:'Áo',quan:'Quần',vay:'Váy',giay:'Giày',tui:'Túi',mu:'Mũ',vot:'Vớ',phukien:'Phụ kiện',nam:'Nam',nu:'Nữ',unisex:'Unisex',teen:'Teen',classic:'Classic','xuan-ha':'Xuân-Hè','thu-dong':'Thu-Đông',noibat:'Nổi bật',khuyenmai:'Khuyến mãi',chayhang:'Cháy hàng',sapve:'Sắp về',moi:'Mới'};
+  var active=F.cat||F.gender||F.age||F.season||F.tag;
+  if(active && bcLabels[active]) document.getElementById('bc-current').textContent=bcLabels[active];
+  render();
+});
+</script>
+</body>
+</html>

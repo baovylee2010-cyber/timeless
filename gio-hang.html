@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="vi" class="theme-sage">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giỏ hàng — TIMELESS</title>
+<script>try{var t=localStorage.getItem('timeless_theme')||'theme-sage';document.documentElement.className=document.documentElement.className.replace(/theme-\w+/g,'')+' '+t;}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">TIMELESS</a>
+    <nav class="main-nav">
+      <a href="danh-muc.html?gender=nam">Nam</a>
+      <a href="danh-muc.html?gender=nu">Nữ</a>
+      <a href="danh-muc.html?gender=unisex">Unisex</a>
+      <a href="danh-muc.html?age=teen">Teen</a>
+      <a href="danh-muc.html?age=classic">Classic</a>
+      <a href="danh-muc.html">Tất cả</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tim-kiem.html" class="icon-btn" aria-label="Tìm kiếm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </a>
+      <a href="gio-hang.html" class="icon-btn cart-btn" aria-label="Giỏ hàng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" data-count="0">0</span>
+      </a>
+      <button class="hamburger" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-drawer">
+    <a href="index.html">Trang chủ</a>
+    <a href="danh-muc.html">Danh mục</a>
+    <a href="danh-muc.html?gender=nam">Nam</a>
+    <a href="danh-muc.html?gender=nu">Nữ</a>
+    <a href="danh-muc.html?gender=unisex">Unisex</a>
+    <a href="danh-muc.html?age=teen">Teen</a>
+    <a href="danh-muc.html?age=classic">Classic</a>
+    <a href="tim-kiem.html">Tìm kiếm</a>
+    <a href="gio-hang.html">Giỏ hàng</a>
+  </div>
+</header>
+
+<section class="cart-page">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Trang chủ</a>
+      <span class="sep">›</span>
+      <a href="danh-muc.html">Danh mục</a>
+      <span class="sep">›</span>
+      <span class="current">Giỏ hàng</span>
+    </div>
+    <h1 class="page-title">Giỏ hàng</h1>
+    <div id="cart-root"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">TIMELESS</div>
+      <p class="footer-tag">Thời trang vượt thời gian</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="danh-muc.html">Danh mục</a>
+      <a href="tim-kiem.html">Tìm kiếm</a>
+      <a href="gio-hang.html">Giỏ hàng</a>
+    </nav>
+    <p class="footer-copy">© 2026 TIMELESS. Mọi quyền được bảo lưu.</p>
+  </div>
+</footer>
+
+<button class="theme-fab" aria-label="Đổi giao diện">🎨</button>
+<div class="theme-panel"></div>
+
+<script src="products.js"></script>
+<script src="main.js"></script>
+<script>
+function fmt(n){return n.toLocaleString('vi-VN')+'đ';}
+function getCart(){ try{return JSON.parse(localStorage.getItem('timeless_cart')||'[]');}catch(e){return [];} }
+function saveCart(c){ try{localStorage.setItem('timeless_cart',JSON.stringify(c));}catch(e){} }
+function catOf(id){ var p=products.find(function(x){return x.id===id;}); return p?p.category:'phukien'; }
+
+function render(){
+  var cart=getCart();
+  var root=document.getElementById('cart-root');
+  if(!cart.length){
+    root.innerHTML='<div class="cart-empty"><div class="em-icon">🛍</div><div class="em-text">Giỏ hàng đang trống</div><div class="em-sub">Khám phá bộ sưu tập và thêm sản phẩm yêu thích vào giỏ nhé</div><a href="danh-muc.html" class="btn btn-outline-dark">Khám phá sản phẩm</a></div>';
+    return;
+  }
+  var itemsHtml=cart.map(function(it,i){
+    var p=products.find(function(x){return x.id===it.id;});
+    var col=it.colorHex||((p&&p.colorHex&&p.colorHex[0])||'#BFCFBB');
+    var svg=p?getProductSVG(p,col):getCategorySVG(catOf(it.id));
+    var bg=it.gradient||((p&&p.gradient)||'linear-gradient(135deg,#f0f0f0,#e0e0e0)');
+    return '<div class="cart-item" data-key="'+it.key+'">'
+      +'<a href="chi-tiet.html?id='+it.id+'" class="ci-img" style="background:'+bg+';position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8%;">'+svg+'</div></a>'
+      +'<div class="ci-info">'
+      +'<a href="chi-tiet.html?id='+it.id+'" class="ci-name">'+it.name+'</a>'
+      +'<div class="ci-meta">'+(it.color?'Màu: '+it.color:'')+(it.size?' · Kích cỡ: '+it.size:'')+'</div>'
+      +'<div class="ci-bottom">'
+      +'<div class="qty-stepper"><button class="qty-btn" data-act="dec" data-i="'+i+'">−</button><span class="qty-val">'+it.qty+'</span><button class="qty-btn" data-act="inc" data-i="'+i+'">+</button></div>'
+      +'<div class="ci-price">'+fmt(it.price*it.qty)+'</div>'
+      +'</div>'
+      +'<a class="ci-remove" data-rm="'+i+'">× Bỏ khỏi giỏ</a>'
+      +'</div></div>';
+  }).join('');
+
+  var subtotal=cart.reduce(function(s,it){return s+it.price*it.qty;},0);
+  var shipping=subtotal>=500000?0:30000;
+  var total=subtotal+shipping;
+
+  root.innerHTML='<div class="cart-wrap">'
+    +'<div class="cart-items">'+itemsHtml+'</div>'
+    +'<div class="cart-summary">'
+    +'<h3>Tóm tắt đơn hàng</h3>'
+    +'<div class="sum-row"><span>Tạm tính</span><span>'+fmt(subtotal)+'</span></div>'
+    +'<div class="sum-row"><span>Phí vận chuyển</span><span>'+(shipping===0?'Miễn phí 🎉':fmt(shipping))+'</span></div>'
+    +'<div class="voucher-input"><input type="text" id="vInput" placeholder="Nhập mã giảm giá"><button id="vBtn">Áp dụng</button></div>'
+    +'<div class="sum-row total"><span>Tổng cộng</span><span>'+fmt(total)+'</span></div>'
+    +'<button class="checkout-btn" id="checkoutBtn">Tiến hành thanh toán</button>'
+    +'<a class="continue-link" href="danh-muc.html">Tiếp tục mua sắm →</a>'
+    +'</div></div>';
+
+  root.querySelectorAll('.qty-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=+b.getAttribute('data-i'); var act=b.getAttribute('data-act');
+      var c=getCart();
+      if(act==='inc'){ c[i].qty++; } else { c[i].qty--; if(c[i].qty<1) c.splice(i,1); }
+      saveCart(c); updateCartBadge(); render();
+    });
+  });
+  root.querySelectorAll('[data-rm]').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); var i=+a.getAttribute('data-rm'); var c=getCart(); c.splice(i,1); saveCart(c); updateCartBadge(); render(); });
+  });
+  document.getElementById('checkoutBtn').addEventListener('click',function(){ showToast('Tính năng thanh toán đang được cập nhật 🛠'); });
+  document.getElementById('vBtn').addEventListener('click',function(){
+    var v=document.getElementById('vInput').value.trim().toUpperCase();
+    if(!v){ showToast('Vui lòng nhập mã giảm giá'); return; }
+    showToast('Mã "'+v+'" đã áp dụng (giả lập) ✓');
+  });
+}
+
+document.addEventListener('DOMContentLoaded',function(){ render(); });
+</script>
+</body>
+</html>
