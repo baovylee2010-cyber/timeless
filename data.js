@@ -13,12 +13,12 @@
   /* ── Danh mục ── */
   var categories = [
     { id: 'ao', label: 'Áo', sub: 'Áo thun, sơ mi, blazer…', image: U('photo-1576566588028-4147f3842f27'), bg: 'linear-gradient(135deg,#2d4228,#BFCFBB)' },
-    { id: 'quan', label: 'Quần', sub: 'Jeans, kaki, cargo…', image: U('photo-1541099649105-f69ad21f3246'), bg: 'linear-gradient(135deg,#1a2840,#2C3E6B)' },
+    { id: 'quan', label: 'Quần', sub: 'Jeans, kaki, cargo…', image: U('photo-1542272604-787c3835535d'), bg: 'linear-gradient(135deg,#1a2840,#2C3E6B)' },
     { id: 'vay', label: 'Váy', sub: 'Midi, mini, wrap…', image: U('photo-1595777457583-95e059d581b8'), bg: 'linear-gradient(135deg,#4a1028,#D4829A)' },
     { id: 'giay', label: 'Giày', sub: 'Sneaker, loafer, boot…', image: U('photo-1549298916-b41d501d3772'), bg: 'linear-gradient(135deg,#2a1505,#8B5E3C)' },
-    { id: 'tui', label: 'Túi', sub: 'Tote, balo, clutch…', image: U('photo-1584917865442-de89df76afd3'), bg: 'linear-gradient(135deg,#2a1a00,#C4622D)' },
+    { id: 'tui', label: 'Túi', sub: 'Tote, balo, clutch…', image: U('photo-1544816155-12df9643f363'), bg: 'linear-gradient(135deg,#2a1a00,#C4622D)' },
     { id: 'mu', label: 'Mũ', sub: 'Bucket, snapback…', image: U('photo-1521369909029-2afed882baee'), bg: 'linear-gradient(135deg,#1a1a1a,#4A4E52)' },
-    { id: 'vot', label: 'Vớ', sub: 'Cổ ngắn & cổ cao', image: U('photo-1556905055-8f358a7a47b2'), bg: 'linear-gradient(135deg,#0a2a28,#2ABFBF)' },
+    { id: 'vot', label: 'Vớ', sub: 'Cổ ngắn & cổ cao', image: U('photo-1589895869416-a56c6d2ac4bd'), bg: 'linear-gradient(135deg,#0a2a28,#2ABFBF)' },
     { id: 'phukien', label: 'Phụ kiện', sub: 'Kính, khăn, thắt lưng…', image: U('photo-1572635196237-14b3f281503f'), bg: 'linear-gradient(135deg,#1e0a30,#C8A8D4)' }
   ];
 
@@ -70,9 +70,9 @@
 
   /* ── Quà tặng ── */
   var gifts = [
-    { name: '1 đôi vớ TIMELESS', cond: 'Tặng kèm đơn từ 500.000đ', min: 500000, image: U('photo-1556905055-8f358a7a47b2'), bg: 'linear-gradient(135deg,#BFCFBB,#8fa896)' },
-    { name: 'Cột tóc scrunchie', cond: 'Tặng kèm đơn từ 800.000đ', min: 800000, image: U('photo-1621184455862-c163dfb30e0f'), bg: 'linear-gradient(135deg,#F7C5D0,#D4829A)' },
-    { name: 'Túi vải mini TIMELESS', cond: 'Tặng kèm đơn từ 1.2 triệu', min: 1200000, image: U('photo-1548036328-c9fa89d128fa'), bg: 'linear-gradient(135deg,#E8DCC8,#C4A882)' }
+    { name: '1 đôi vớ TIMELESS', cond: 'Tặng kèm đơn từ 500.000đ', min: 500000, image: U('photo-1589895869416-a56c6d2ac4bd'), bg: 'linear-gradient(135deg,#BFCFBB,#8fa896)' },
+    { name: 'Cột tóc scrunchie', cond: 'Tặng kèm đơn từ 800.000đ', min: 800000, image: U('photo-1606772016409-d4a55e32be6e'), bg: 'linear-gradient(135deg,#F7C5D0,#D4829A)' },
+    { name: 'Túi vải mini TIMELESS', cond: 'Tặng kèm đơn từ 1.2 triệu', min: 1200000, image: U('photo-1535981444082-2a5dc0548ef3'), bg: 'linear-gradient(135deg,#E8DCC8,#C4A882)' }
   ];
 
   /* ── Gợi ý tìm kiếm ── */
