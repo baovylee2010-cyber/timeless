@@ -63,6 +63,9 @@
 
   /* ── Coupon ── */
   var coupons = [
+    { code: 'HELLO', label: 'Giảm 15.000đ', cond: 'Áp dụng mọi đơn hàng', exp: 'Hạn sử dụng: 31/12/2026', min: 0, amount: 15000 },
+    { code: 'SMALL5', label: 'Giảm 5%', cond: 'Áp dụng cho đơn hàng từ 100.000đ', exp: 'Hạn sử dụng: 31/12/2026', min: 100000, percent: 5 },
+    { code: 'WELCOME30', label: 'Giảm 30.000đ', cond: 'Áp dụng cho đơn hàng từ 150.000đ', exp: 'Hạn sử dụng: 31/12/2026', min: 150000, amount: 30000 },
     { code: 'TIMELESS10', label: 'Giảm 10%', cond: 'Áp dụng cho đơn hàng từ 300.000đ', exp: 'Hạn sử dụng: 31/12/2026', min: 300000, percent: 10 },
     { code: 'TIMELESS20', label: 'Giảm 20%', cond: 'Áp dụng cho đơn hàng từ 600.000đ', exp: 'Hạn sử dụng: 31/12/2026', min: 600000, percent: 20 },
     { code: 'FREESHIP', label: 'Miễn phí vận chuyển', cond: 'Áp dụng cho đơn hàng từ 500.000đ', exp: 'Không giới hạn thời gian', min: 500000, percent: 0, freeship: true }
@@ -70,6 +73,7 @@
 
   /* ── Quà tặng ── */
   var gifts = [
+    { name: 'Sticker pack TIMELESS', cond: 'Tặng kèm đơn từ 200.000đ', min: 200000, image: U('photo-1611532736597-de2d4265fba3'), bg: 'linear-gradient(135deg,#E8F0E6,#BFCFBB)' },
     { name: '1 đôi vớ TIMELESS', cond: 'Tặng kèm đơn từ 500.000đ', min: 500000, image: U('photo-1589895869416-a56c6d2ac4bd'), bg: 'linear-gradient(135deg,#BFCFBB,#8fa896)' },
     { name: 'Cột tóc scrunchie', cond: 'Tặng kèm đơn từ 800.000đ', min: 800000, image: U('photo-1606772016409-d4a55e32be6e'), bg: 'linear-gradient(135deg,#F7C5D0,#D4829A)' },
     { name: 'Túi vải mini TIMELESS', cond: 'Tặng kèm đơn từ 1.2 triệu', min: 1200000, image: U('photo-1535981444082-2a5dc0548ef3'), bg: 'linear-gradient(135deg,#E8DCC8,#C4A882)' }

@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+_tmp_hero/
+*.log
+.env
+.env.*

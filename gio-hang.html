@@ -91,6 +91,51 @@ function fmt(n){return n.toLocaleString('vi-VN')+'đ';}
 function getCart(){ try{return JSON.parse(localStorage.getItem('timeless_cart')||'[]');}catch(e){return [];} }
 function saveCart(c){ try{localStorage.setItem('timeless_cart',JSON.stringify(c));}catch(e){} }
 function catOf(id){ var p=products.find(function(x){return x.id===id;}); return p?p.category:'phukien'; }
+function getCouponCode(){ try{return sessionStorage.getItem('timeless_coupon')||'';}catch(e){return '';} }
+function setCouponCode(code){ try{ if(code) sessionStorage.setItem('timeless_coupon',code); else sessionStorage.removeItem('timeless_coupon'); }catch(e){} }
+function resolveCoupon(code,subtotal){
+  if(!code) return null;
+  var coupons=(TIMELESS_DATA&&TIMELESS_DATA.coupons)||[];
+  var found=coupons.find(function(c){return c.code===code;});
+  if(!found) return null;
+  if((found.min||0)>subtotal) return null;
+  return found;
+}
+function couponDiscount(coupon,subtotal){
+  if(!coupon) return 0;
+  if(coupon.amount) return Math.min(coupon.amount,subtotal);
+  if(coupon.percent) return Math.round(subtotal*coupon.percent/100);
+  return 0;
+}
+function giftStatus(subtotal){
+  var gifts=((TIMELESS_DATA&&TIMELESS_DATA.gifts)||[]).slice().sort(function(a,b){return a.min-b.min;});
+  var unlocked=gifts.filter(function(g){return subtotal>=g.min;});
+  var next=gifts.find(function(g){return subtotal<g.min;})||null;
+  return { unlocked:unlocked, next:next };
+}
+function renderGiftBox(subtotal){
+  var g=giftStatus(subtotal);
+  var html='<div class="gift-box"><div class="gift-box-title">Quà tặng kèm đơn</div>';
+  if(g.unlocked.length){
+    html+='<ul class="gift-unlocked">'+g.unlocked.map(function(item){
+      return '<li><span class="gift-check">✓</span> '+item.name+'</li>';
+    }).join('')+'</ul>';
+  } else {
+    html+='<p class="gift-empty">Chưa đủ điều kiện nhận quà.</p>';
+  }
+  if(g.next){
+    var need=g.next.min-subtotal;
+    html+='<p class="gift-next">Mua thêm <b>'+fmt(need)+'</b> để nhận <b>'+g.next.name+'</b></p>';
+  }
+  var smallCodes=((TIMELESS_DATA&&TIMELESS_DATA.coupons)||[]).filter(function(c){return (c.min||0)<=150000;}).slice(0,3);
+  if(smallCodes.length){
+    html+='<div class="promo-codes"><span class="promo-codes-label">Mã cho đơn nhỏ:</span> '
+      +smallCodes.map(function(c){ return '<button type="button" class="promo-chip" data-code="'+c.code+'">'+c.code+'</button>'; }).join(' ')
+      +'</div>';
+  }
+  html+='</div>';
+  return html;
+}
 
 function render(){
   var cart=getCart();
@@ -120,16 +165,23 @@ function render(){
   }).join('');
 
   var subtotal=cart.reduce(function(s,it){return s+it.price*it.qty;},0);
-  var shipping=subtotal>=500000?0:30000;
-  var total=subtotal+shipping;
+  var coupon=resolveCoupon(getCouponCode(),subtotal);
+  var discount=couponDiscount(coupon,subtotal);
+  var shipping=subtotal>=500000||(coupon&&coupon.freeship)?0:30000;
+  var total=Math.max(0,subtotal-discount)+shipping;
+  var discountLabel=discount?('−'+fmt(discount)):(coupon&&coupon.freeship?'Freeship':'');
+  var couponNote=coupon
+    ? '<div class="sum-row discount"><span>Mã '+coupon.code+'</span><span>'+discountLabel+' <button type="button" class="coupon-clear" id="vClear">×</button></span></div>'
+    : '';
 
   root.innerHTML='<div class="cart-wrap">'
-    +'<div class="cart-items">'+itemsHtml+'</div>'
+    +'<div class="cart-items">'+itemsHtml+renderGiftBox(subtotal)+'</div>'
     +'<div class="cart-summary">'
     +'<h3>Tóm tắt đơn hàng</h3>'
     +'<div class="sum-row"><span>Tạm tính</span><span>'+fmt(subtotal)+'</span></div>'
-    +'<div class="sum-row"><span>Phí vận chuyển</span><span>'+(shipping===0?'Miễn phí 🎉':fmt(shipping))+'</span></div>'
-    +'<div class="voucher-input"><input type="text" id="vInput" placeholder="Nhập mã giảm giá"><button id="vBtn">Áp dụng</button></div>'
+    +'<div class="sum-row"><span>Phí vận chuyển</span><span>'+(shipping===0?'Miễn phí':fmt(shipping))+'</span></div>'
+    +couponNote
+    +'<div class="voucher-input"><input type="text" id="vInput" placeholder="HELLO, SMALL5, WELCOME30…" value="'+(coupon?coupon.code:'')+'"><button type="button" id="vBtn">Áp dụng</button></div>'
     +'<div class="sum-row total"><span>Tổng cộng</span><span>'+fmt(total)+'</span></div>'
     +'<button class="checkout-btn" id="checkoutBtn">Tiến hành thanh toán</button>'
     +'<a class="continue-link" href="danh-muc.html">Tiếp tục mua sắm →</a>'
@@ -146,16 +198,30 @@ function render(){
   root.querySelectorAll('[data-rm]').forEach(function(a){
     a.addEventListener('click',function(e){ e.preventDefault(); var i=+a.getAttribute('data-rm'); var c=getCart(); c.splice(i,1); saveCart(c); updateCartBadge(); render(); });
   });
-  document.getElementById('checkoutBtn').addEventListener('click',function(){ showToast('Tính năng thanh toán đang được cập nhật 🛠'); });
-  document.getElementById('vBtn').addEventListener('click',function(){
-    var v=document.getElementById('vInput').value.trim().toUpperCase();
+  document.getElementById('checkoutBtn').addEventListener('click',function(){
+    location.href='thanh-toan.html';
+  });
+  function applyCode(v){
+    v=(v||'').trim().toUpperCase();
     if(!v){ showToast('Vui lòng nhập mã giảm giá'); return; }
     var coupons=(TIMELESS_DATA&&TIMELESS_DATA.coupons)||[];
     var found=coupons.find(function(c){return c.code===v;});
     if(!found){ showToast('Mã không hợp lệ'); return; }
-    if(found.min && subtotal<found.min){ showToast('Đơn chưa đủ điều kiện tối thiểu '+fmt(found.min)); return; }
+    if((found.min||0)>subtotal){ showToast('Đơn chưa đủ điều kiện tối thiểu '+fmt(found.min)); return; }
+    setCouponCode(v);
     showToast('Đã áp dụng mã "'+v+'" — '+found.label+' ✓');
+    render();
+  }
+  document.getElementById('vBtn').addEventListener('click',function(){
+    applyCode(document.getElementById('vInput').value);
   });
+  root.querySelectorAll('.promo-chip').forEach(function(btn){
+    btn.addEventListener('click',function(){ applyCode(btn.getAttribute('data-code')); });
+  });
+  var clearBtn=document.getElementById('vClear');
+  if(clearBtn){
+    clearBtn.addEventListener('click',function(){ setCouponCode(''); showToast('Đã gỡ mã giảm giá'); render(); });
+  }
 }
 
 document.addEventListener('DOMContentLoaded',function(){ render(); });

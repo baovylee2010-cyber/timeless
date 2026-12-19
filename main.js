@@ -9,6 +9,161 @@ var THEMES = [
 ];
 var THEME_CLASSES = ['theme-sage','theme-dark','theme-pink','theme-ocean','theme-beige','theme-purple'];
 
+/** Palette + outfit labels cho bản vẽ hero theo từng giao diện */
+var HERO_SKETCH = {
+  'theme-sage':   { paper:'#f3f0ea', ink:'#2a3228', soft:'#d7e2d2', mid:'#9fb39a', deep:'#5f735c', wash:'#e8eee4', label:'LOOK 01 · LINEN EDIT' },
+  'theme-dark':   { paper:'#141414', ink:'#e8e8e8', soft:'#3a3a3a', mid:'#6e6e6e', deep:'#b8b8b8', wash:'#1c1c1c', label:'LOOK 02 · NOIR TAILOR' },
+  'theme-pink':   { paper:'#fff4f7', ink:'#4a2030', soft:'#f7d4e0', mid:'#e8a0b8', deep:'#c4607a', wash:'#fde8ef', label:'LOOK 03 · ROSE ATELIER' },
+  'theme-ocean':  { paper:'#eef6fa', ink:'#163848', soft:'#c5e0ea', mid:'#7eb8c9', deep:'#3f7f96', wash:'#e2f0f6', label:'LOOK 04 · COASTAL SET' },
+  'theme-beige':  { paper:'#f7f1e6', ink:'#3a2a18', soft:'#e8d7bc', mid:'#c4a882', deep:'#8b6840', wash:'#f0e6d4', label:'LOOK 05 · EARTH FORM' },
+  'theme-purple': { paper:'#f6f2fa', ink:'#2e1848', soft:'#e4d4f0', mid:'#c8a8d4', deep:'#8a5aaa', wash:'#eee4f6', label:'LOOK 06 · VIOLET LINE' }
+};
+
+function heroSketchDataUri(themeId) {
+  var p = HERO_SKETCH[themeId] || HERO_SKETCH['theme-sage'];
+  var svg = ''
+    + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none">'
+    + '<defs>'
+    + '<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0%" stop-color="' + p.paper + '"/>'
+    + '<stop offset="55%" stop-color="' + p.wash + '"/>'
+    + '<stop offset="100%" stop-color="' + p.paper + '"/>'
+    + '</linearGradient>'
+    + '<radialGradient id="glowA" cx="22%" cy="30%" r="42%">'
+    + '<stop offset="0%" stop-color="' + p.mid + '" stop-opacity=".38"/>'
+    + '<stop offset="100%" stop-color="' + p.mid + '" stop-opacity="0"/>'
+    + '</radialGradient>'
+    + '<radialGradient id="glowB" cx="78%" cy="68%" r="46%">'
+    + '<stop offset="0%" stop-color="' + p.deep + '" stop-opacity=".28"/>'
+    + '<stop offset="100%" stop-color="' + p.deep + '" stop-opacity="0"/>'
+    + '</radialGradient>'
+    + '<linearGradient id="fillSoft" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0%" stop-color="' + p.soft + '"/>'
+    + '<stop offset="100%" stop-color="' + p.mid + '" stop-opacity=".85"/>'
+    + '</linearGradient>'
+    + '<linearGradient id="fillMid" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0%" stop-color="' + p.mid + '"/>'
+    + '<stop offset="100%" stop-color="' + p.deep + '" stop-opacity=".9"/>'
+    + '</linearGradient>'
+    + '<linearGradient id="fillDeep" x1=".2" y1="0" x2=".9" y2="1">'
+    + '<stop offset="0%" stop-color="' + p.soft + '"/>'
+    + '<stop offset="45%" stop-color="' + p.mid + '"/>'
+    + '<stop offset="100%" stop-color="' + p.deep + '"/>'
+    + '</linearGradient>'
+    + '<filter id="softShadow" x="-30%" y="-20%" width="160%" height="160%">'
+    + '<feDropShadow dx="10" dy="22" stdDeviation="16" flood-color="' + p.ink + '" flood-opacity=".22"/>'
+    + '</filter>'
+    + '<filter id="softShadowFar" x="-40%" y="-30%" width="180%" height="180%">'
+    + '<feDropShadow dx="4" dy="14" stdDeviation="12" flood-color="' + p.ink + '" flood-opacity=".14"/>'
+    + '</filter>'
+    + '<filter id="blurGlow"><feGaussianBlur stdDeviation="28"/></filter>'
+    + '<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0%" stop-color="' + p.ink + '" stop-opacity="0"/>'
+    + '<stop offset="100%" stop-color="' + p.ink + '" stop-opacity=".12"/>'
+    + '</linearGradient>'
+    + '<radialGradient id="vignette" cx="50%" cy="45%" r="70%">'
+    + '<stop offset="55%" stop-color="' + p.paper + '" stop-opacity="0"/>'
+    + '<stop offset="100%" stop-color="' + p.ink + '" stop-opacity=".18"/>'
+    + '</radialGradient>'
+    + '</defs>'
+
+    + '<rect width="1600" height="900" fill="url(#paper)"/>'
+    + '<ellipse cx="360" cy="260" rx="340" ry="260" fill="url(#glowA)"/>'
+    + '<ellipse cx="1220" cy="620" rx="380" ry="280" fill="url(#glowB)"/>'
+    + '<ellipse cx="800" cy="180" rx="260" ry="140" fill="' + p.mid + '" fill-opacity=".12" filter="url(#blurGlow)"/>'
+    + '<rect x="0" y="620" width="1600" height="280" fill="url(#floor)"/>'
+
+    /* distant guide rails */
+    + '<g stroke="' + p.ink + '" stroke-opacity=".05" stroke-width="1">'
+    + '<path d="M120 150 H1480"/><path d="M160 780 H1440"/>'
+    + '<path d="M420 150 V780"/><path d="M1180 150 V780"/>'
+    + '</g>'
+
+    + '<text x="88" y="92" fill="' + p.ink + '" fill-opacity=".62" font-family="Georgia,serif" font-size="24" letter-spacing="5">' + p.label + '</text>'
+    + '<text x="88" y="122" fill="' + p.ink + '" fill-opacity=".38" font-family="Georgia,serif" font-size="13" letter-spacing="3.5">TIMELESS · ATELIER DEPTH STUDY</text>'
+
+    /* BACK — coat (smaller, farther) */
+    + '<g transform="translate(1080,150) scale(.92)" filter="url(#softShadowFar)" opacity=".88">'
+    + '<ellipse cx="128" cy="680" rx="78" ry="16" fill="' + p.ink + '" fill-opacity=".1"/>'
+    + '<path d="M105 50 C95 62 88 80 86 100 L64 350 C58 410 52 480 66 560 L92 670 L164 670 L190 560 C204 480 198 410 192 350 L170 100 C168 80 160 62 150 50 C140 62 118 66 105 50Z" fill="url(#fillDeep)" stroke="' + p.ink + '" stroke-width="2" stroke-linejoin="round"/>'
+    + '<path d="M105 50 C120 38 140 38 150 50" stroke="' + p.ink + '" stroke-width="2" stroke-linecap="round"/>'
+    + '<path d="M96 118 C122 156 148 156 174 118" stroke="' + p.soft + '" stroke-width="10" stroke-linecap="round" stroke-opacity=".75"/>'
+    + '<path d="M86 100 L170 100" stroke="' + p.ink + '" stroke-width="1.4" stroke-opacity=".55"/>'
+    + '<path d="M127 100 V360" stroke="' + p.ink + '" stroke-width="1.3" stroke-opacity=".28" stroke-dasharray="5 7"/>'
+    + '<path d="M78 250 C110 210 148 210 180 250" fill="' + p.soft + '" fill-opacity=".25" stroke="none"/>'
+    + '<rect x="118" y="220" width="18" height="30" rx="2" fill="' + p.wash + '" stroke="' + p.ink + '" stroke-width="1.3" stroke-opacity=".7"/>'
+    + '<text x="74" y="712" fill="' + p.ink + '" fill-opacity=".4" font-family="Georgia,serif" font-size="13">03 · LONG COAT</text>'
+    + '</g>'
+
+    /* MID — dress */
+    + '<g transform="translate(150,175)" filter="url(#softShadowFar)" opacity=".94">'
+    + '<ellipse cx="120" cy="660" rx="70" ry="14" fill="' + p.ink + '" fill-opacity=".11"/>'
+    + '<path d="M120 36 C106 50 94 70 90 94 L74 310 C68 350 62 400 74 460 L96 640 L144 640 L166 460 C178 400 172 350 166 310 L150 94 C146 70 134 50 120 36Z" fill="url(#fillSoft)" stroke="' + p.ink + '" stroke-width="2.1" stroke-linejoin="round"/>'
+    + '<path d="M98 36 C110 22 130 22 142 36" stroke="' + p.ink + '" stroke-width="2" stroke-linecap="round"/>'
+    + '<path d="M90 94 L150 94" stroke="' + p.ink + '" stroke-width="1.5" stroke-opacity=".65"/>'
+    + '<path d="M104 130 C120 118 136 118 152 130" fill="' + p.deep + '" fill-opacity=".18" stroke="none"/>'
+    + '<path d="M120 94 V270" stroke="' + p.deep + '" stroke-width="1.3" stroke-opacity=".45" stroke-dasharray="4 6"/>'
+    + '<circle cx="120" cy="136" r="3.2" fill="' + p.deep + '"/><circle cx="120" cy="168" r="3.2" fill="' + p.deep + '"/><circle cx="120" cy="200" r="3.2" fill="' + p.deep + '"/>'
+    + '<path d="M74 310 C100 338 140 338 166 310" stroke="' + p.mid + '" stroke-width="1.6" fill="none"/>'
+    + '<path d="M86 420 C120 450 154 450 174 420" fill="' + p.deep + '" fill-opacity=".12" stroke="none"/>'
+    + '<text x="72" y="688" fill="' + p.ink + '" fill-opacity=".42" font-family="Georgia,serif" font-size="13">01 · MIDI DRESS</text>'
+    + '</g>'
+
+    /* FRONT — blazer set (largest, strongest shadow) */
+    + '<g transform="translate(590,120) scale(1.08)" filter="url(#softShadow)">'
+    + '<ellipse cx="100" cy="690" rx="92" ry="18" fill="' + p.ink + '" fill-opacity=".16"/>'
+    + '<path d="M62 318 L48 590 L98 590 L100 430 L102 590 L152 590 L138 318Z" fill="url(#fillSoft)" stroke="' + p.ink + '" stroke-width="2.1" stroke-linejoin="round"/>'
+    + '<path d="M100 318 V430" stroke="' + p.ink + '" stroke-width="1.3" stroke-opacity=".45"/>'
+    + '<path d="M58 430 C100 456 142 456 142 430" fill="' + p.deep + '" fill-opacity=".1" stroke="none"/>'
+    + '<path d="M70 78 L26 132 L54 146 L54 318 L146 318 L146 146 L174 132 L130 78 C116 88 100 94 100 94 C100 94 84 88 70 78Z" fill="url(#fillMid)" stroke="' + p.ink + '" stroke-width="2.2" stroke-linejoin="round"/>'
+    + '<path d="M70 78 C84 62 116 62 130 78 L114 98 C106 90 100 88 100 88 C100 88 94 90 86 98Z" fill="' + p.deep + '" fill-opacity=".42" stroke="' + p.ink + '" stroke-width="1.8"/>'
+    + '<path d="M100 94 V230" stroke="' + p.ink + '" stroke-width="1.4" stroke-opacity=".5"/>'
+    + '<path d="M54 200 C78 170 122 170 146 200" fill="' + p.soft + '" fill-opacity=".22" stroke="none"/>'
+    + '<path d="M34 210 H54 M146 210 H166" stroke="' + p.ink + '" stroke-width="1.2" stroke-opacity=".35"/>'
+    + '<circle cx="100" cy="176" r="2.6" fill="' + p.wash + '" stroke="' + p.ink + '" stroke-width="1"/>'
+    + '<circle cx="100" cy="206" r="2.6" fill="' + p.wash + '" stroke="' + p.ink + '" stroke-width="1"/>'
+    + '<text x="48" y="628" fill="' + p.ink + '" fill-opacity=".5" font-family="Georgia,serif" font-size="14">02 · BLAZER SET</text>'
+    + '</g>'
+
+    /* floating swatches / depth markers */
+    + '<g transform="translate(1410,70)">'
+    + '<circle cx="40" cy="40" r="34" fill="' + p.soft + '" fill-opacity=".9" stroke="' + p.ink + '" stroke-opacity=".15"/>'
+    + '<circle cx="40" cy="40" r="22" fill="' + p.mid + '"/>'
+    + '<circle cx="40" cy="40" r="10" fill="' + p.deep + '"/>'
+    + '<circle cx="92" cy="78" r="14" fill="' + p.deep + '" fill-opacity=".55"/>'
+    + '<circle cx="8" cy="86" r="10" fill="' + p.soft + '" stroke="' + p.ink + '" stroke-opacity=".2"/>'
+    + '</g>'
+
+    + '<g fill="' + p.ink + '" fill-opacity=".3" font-family="Georgia,serif" font-size="12">'
+    + '<text x="88" y="856">volume · shadow · silhouette · drape</text>'
+    + '<text x="1240" y="856">atelier sketch · ' + (themeId || 'theme-sage').replace('theme-','') + '</text>'
+    + '</g>'
+    + '<rect width="1600" height="900" fill="url(#vignette)"/>'
+    + '</svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function syncHeroTheme(themeId, instant) {
+  var img = document.querySelector('.hero-bg-img');
+  if (!img) return;
+  var next = heroSketchDataUri(themeId);
+  if (img.getAttribute('src') === next) return;
+  var apply = function () {
+    img.setAttribute('src', next);
+    img.removeAttribute('onerror');
+    img.classList.remove('is-swapping');
+    var media = img.closest('.hero-media');
+    if (media) media.classList.remove('is-fallback');
+  };
+  if (instant || !img.getAttribute('src')) {
+    apply();
+    return;
+  }
+  img.classList.add('is-swapping');
+  window.clearTimeout(window.__heroSwapTimer);
+  window.__heroSwapTimer = window.setTimeout(apply, 180);
+}
+
 function applyTheme(id) {
   var el = document.documentElement;
   for (var i = 0; i < THEME_CLASSES.length; i++) { el.classList.remove(THEME_CLASSES[i]); }
@@ -18,6 +173,7 @@ function applyTheme(id) {
   for (var j = 0; j < sw.length; j++) {
     sw[j].classList.toggle('active', sw[j].getAttribute('data-theme') === id);
   }
+  syncHeroTheme(id);
 }
 
 function initTheme() {
@@ -121,7 +277,7 @@ function timelessPlaceholderSVG(label) {
     + '<rect x="40" y="70" width="120" height="120" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>'
     + '<path d="M70 110 L90 135 L115 100 L140 145" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>'
     + '<circle cx="80" cy="95" r="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>'
-    + '<text x="100" y="220" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="currentColor" opacity=".45">' + t + '</text>'
+    + '<text x="100" y="220" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="13" font-weight="600" letter-spacing="3" fill="currentColor" opacity=".45">' + t + '</text>'
     + '</svg>';
 }
 
@@ -259,12 +415,29 @@ function setProductGradients() {
   }
 }
 
+function loadMascot() {
+  if (window.__timelessMascot || document.querySelector('script[data-tess]')) return;
+  var s = document.createElement('script');
+  s.src = 'mascot.js';
+  s.setAttribute('data-tess', '1');
+  document.body.appendChild(s);
+}
+
+/* Hero sketch sớm — DOM phần đầu trang đã có khi script chạy cuối body */
+(function () {
+  try {
+    var t = localStorage.getItem('timeless_theme') || 'theme-sage';
+    syncHeroTheme(t, true);
+  } catch (e) { syncHeroTheme('theme-sage', true); }
+})();
+
 document.addEventListener('DOMContentLoaded', function () {
   initTheme();
   setProductGradients();
   updateCartBadge();
   initHamburger();
   initThemeSwitcher();
+  loadMascot();
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-pid], a[href*="chi-tiet"]');
     if (!a) return;

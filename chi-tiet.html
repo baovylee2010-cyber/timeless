@@ -168,7 +168,7 @@ function addToCart(){
     cart.push({
       key:key,id:cur.id,name:cur.name,price:fp,size:selSize,
       color:cur.colors[selColor],colorHex:cur.colorHex[selColor],
-      qty:qty,      image:'',gradient:cur.gradient
+      qty:qty, image:'', gradient:cur.gradient
     });
   }
   saveCart(cart); updateCartBadge(); showToast('Đã thêm vào giỏ hàng ✓');
@@ -258,8 +258,8 @@ document.addEventListener('DOMContentLoaded',function(){
     +'<div class="pd-block"><label>Số lượng</label><div class="qty-stepper"><button type="button" class="qty-btn" id="qtyMinus">−</button><span class="qty-val" id="qtyVal">1</span><button type="button" class="qty-btn" id="qtyPlus">+</button></div></div>'
     +'<div class="pd-actions"><button class="pd-add" id="addBtn"'+addDisabled+'>'+addLabel+'</button><button type="button" class="pd-wish'+(liked?' liked':'')+'" id="wishBtn">'+(liked?'♥ Đã thích':'♡ Yêu thích')+'</button></div>'
     +'<div class="pd-promo">'
-    +'<div class="pd-promo-item">Mã <b>TIMELESS10</b> giảm 10% đơn từ 300K</div>'
-    +'<div class="pd-promo-item">Tặng quà khi đơn từ 500K — xem tại trang chủ</div>'
+    +'<div class="pd-promo-item">Mã <b>HELLO</b> giảm 15K · mọi đơn · <b>SMALL5</b> giảm 5% từ 100K</div>'
+    +'<div class="pd-promo-item">Tặng sticker từ 200K · vớ từ 500K</div>'
     +'</div>'
     +'<div class="accordion" id="accordion">'
     +'<div class="acc-item open"><button type="button" class="acc-head">Vận chuyển</button><div class="acc-body"><div class="acc-panel">Miễn phí vận chuyển toàn quốc cho đơn từ 500.000đ. Đơn dưới 500.000đ phí 30.000đ. Nhận hàng trong 2–5 ngày làm việc.</div></div></div>'
@@ -271,7 +271,8 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // Size guide modal
   document.getElementById('sizeGuideBtn').addEventListener('click',function(){
-    showToast('Gợi ý: chọn size quen thuộc. Áo/quần: S–XL. Giày: theo cm chân.');
+    if(typeof openMila==='function'){ openMila('fit'); showToast('Mila sẽ gợi ý size theo chiều cao & cân nặng'); }
+    else showToast('Gợi ý: chọn size quen thuộc. Áo/quần: S–XL. Giày: theo cm chân.');
   });
 
   document.querySelectorAll('.pd-thumb').forEach(function(th){

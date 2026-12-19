@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi" class="theme-sage">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đặt hàng thành công — TIMELESS</title>
+<script>try{var t=localStorage.getItem('timeless_theme')||'theme-sage';document.documentElement.className=document.documentElement.className.replace(/theme-\w+/g,'')+' '+t;}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">TIMELESS</a>
+    <nav class="main-nav">
+      <a href="danh-muc.html?gender=nam">Nam</a>
+      <a href="danh-muc.html?gender=nu">Nữ</a>
+      <a href="danh-muc.html?gender=unisex">Unisex</a>
+      <a href="danh-muc.html?age=teen">Teen</a>
+      <a href="danh-muc.html?age=classic">Classic</a>
+      <a href="danh-muc.html">Tất cả</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tim-kiem.html" class="icon-btn" aria-label="Tìm kiếm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </a>
+      <a href="gio-hang.html" class="icon-btn cart-btn" aria-label="Giỏ hàng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" data-count="0">0</span>
+      </a>
+      <button class="hamburger" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-drawer">
+    <a href="index.html">Trang chủ</a>
+    <a href="danh-muc.html">Danh mục</a>
+    <a href="danh-muc.html?gender=nam">Nam</a>
+    <a href="danh-muc.html?gender=nu">Nữ</a>
+    <a href="danh-muc.html?gender=unisex">Unisex</a>
+    <a href="danh-muc.html?age=teen">Teen</a>
+    <a href="danh-muc.html?age=classic">Classic</a>
+    <a href="tim-kiem.html">Tìm kiếm</a>
+    <a href="gio-hang.html">Giỏ hàng</a>
+  </div>
+</header>
+
+<section class="success-page">
+  <div class="container">
+    <div id="success-root"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">TIMELESS</div>
+      <p class="footer-tag">Thời trang vượt thời gian</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="danh-muc.html">Danh mục</a>
+      <a href="tim-kiem.html">Tìm kiếm</a>
+      <a href="gio-hang.html">Giỏ hàng</a>
+    </nav>
+    <p class="footer-copy">© 2026 TIMELESS. Mọi quyền được bảo lưu.</p>
+  </div>
+</footer>
+
+<button class="theme-fab" aria-label="Đổi giao diện"></button>
+<div class="theme-panel"></div>
+
+<script src="data.js"></script>
+<script src="products.js"></script>
+<script src="main.js"></script>
+<script>
+function fmt(n){ return n.toLocaleString('vi-VN')+'đ'; }
+function getOrders(){
+  try{ return JSON.parse(localStorage.getItem('timeless_orders')||'[]'); }catch(e){ return []; }
+}
+function resolveOrderId(){
+  var q=new URLSearchParams(location.search).get('id');
+  if(q) return q;
+  try{ return sessionStorage.getItem('timeless_last_order')||''; }catch(e){ return ''; }
+}
+function statusLabel(order){
+  if(order.paymentMethod==='cod') return 'Chờ giao hàng · Thanh toán khi nhận';
+  if(order.paymentMethod==='bank') return 'Đã ghi nhận · Chờ đối chiếu CK (demo)';
+  return 'Đã thanh toán (demo)';
+}
+function formatWhen(iso){
+  try{
+    var d=new Date(iso);
+    return d.toLocaleString('vi-VN',{ hour:'2-digit', minute:'2-digit', day:'2-digit', month:'2-digit', year:'numeric' });
+  }catch(e){ return iso; }
+}
+
+function render(){
+  var root=document.getElementById('success-root');
+  var id=resolveOrderId();
+  var order=getOrders().find(function(o){ return o.id===id; });
+
+  if(!order){
+    root.innerHTML='<div class="success-card">'
+      +'<div class="success-icon ok">✓</div>'
+      +'<h1 class="success-title">Không tìm thấy đơn hàng</h1>'
+      +'<p class="success-sub">Có thể bạn chưa đặt đơn, hoặc dữ liệu demo trên trình duyệt đã bị xóa.</p>'
+      +'<div class="success-actions">'
+      +'<a href="danh-muc.html" class="btn btn-outline-dark">Tiếp tục mua sắm</a>'
+      +'<a href="gio-hang.html" class="btn btn-light success-btn-dark">Xem giỏ hàng</a>'
+      +'</div></div>';
+    return;
+  }
+
+  var items=order.items.map(function(it){
+    return '<div class="co-line">'
+      +'<div class="co-line-main"><span class="co-line-name">'+it.name+'</span>'
+      +'<span class="co-line-meta">'+(it.color||'')+(it.size?' · '+it.size:'')+' × '+it.qty+'</span></div>'
+      +'<div class="co-line-price">'+fmt(it.price*it.qty)+'</div></div>';
+  }).join('');
+
+  var bankHint=order.paymentMethod==='bank'
+    ? '<div class="pay-extra bank-box success-bank">'
+      +'<p class="pay-extra-title">Nhắc chuyển khoản (demo)</p>'
+      +'<div class="bank-row"><span>Ngân hàng</span><strong>Vietcombank</strong></div>'
+      +'<div class="bank-row"><span>Số TK</span><strong>0123456789</strong></div>'
+      +'<div class="bank-row"><span>Nội dung</span><strong>'+order.id+'</strong></div>'
+      +'<p class="pay-extra-hint">Không cần chuyển khoản thật — chỉ mô phỏng luồng.</p>'
+      +'</div>'
+    : '';
+
+  root.innerHTML='<div class="success-card">'
+    +'<div class="success-icon ok">✓</div>'
+    +'<p class="thanks-line">Cảm ơn bạn, <strong>'+order.customer.name+'</strong>!</p>'
+    +'<h1 class="success-title">Đặt hàng thành công</h1>'
+    +'<p class="success-sub">Đơn hàng của bạn đã được xác nhận. Mã đơn <b>'+order.id+'</b> · '+formatWhen(order.createdAt)+'. Đây là thanh toán demo — không trừ tiền thật.</p>'
+    +'<div class="success-status">'+statusLabel(order)+'</div>'
+    +'<div class="success-grid">'
+    +'<div class="success-panel">'
+    +'<h3>Giao đến</h3>'
+    +'<p><strong>'+order.customer.name+'</strong><br>'+order.customer.phone
+    +(order.customer.email?' · '+order.customer.email:'')+'</p>'
+    +'<p>'+order.customer.address+'</p>'
+    +(order.customer.note?'<p class="muted">Ghi chú: '+order.customer.note+'</p>':'')
+    +'</div>'
+    +'<div class="success-panel">'
+    +'<h3>Thanh toán</h3>'
+    +'<p>'+order.paymentLabel+'</p>'
+    +(order.coupon?'<p class="muted">Mã: '+order.coupon.code+' — '+order.coupon.label+'</p>':'')
+    +(order.gifts&&order.gifts.length?'<p class="muted">Quà tặng: '+order.gifts.join(', ')+'</p>':'')
+    +bankHint
+    +'</div></div>'
+    +'<div class="success-panel success-order">'
+    +'<h3>Chi tiết đơn</h3>'
+    +'<div class="co-items">'+items+'</div>'
+    +'<div class="sum-row"><span>Tạm tính</span><span>'+fmt(order.subtotal)+'</span></div>'
+    +(order.discount?'<div class="sum-row discount"><span>Giảm giá</span><span>−'+fmt(order.discount)+'</span></div>':'')
+    +'<div class="sum-row"><span>Phí vận chuyển</span><span>'+(order.shipping===0?'Miễn phí':fmt(order.shipping))+'</span></div>'
+    +'<div class="sum-row total"><span>Tổng cộng</span><span>'+fmt(order.total)+'</span></div>'
+    +'</div>'
+    +'<div class="success-actions">'
+    +'<a href="danh-muc.html" class="btn btn-outline-dark">Tiếp tục mua sắm</a>'
+    +'<a href="index.html" class="btn btn-light success-btn-dark">Về trang chủ</a>'
+    +'</div></div>';
+}
+
+document.addEventListener('DOMContentLoaded',function(){ render(); });
+</script>
+</body>
+</html>
